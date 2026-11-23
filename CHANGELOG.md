@@ -3,6 +3,12 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v4.2.1 — 2026-11-23
+
+_Thunderbird replies keep the signature under the reply_
+
+- fix(thunderbird): put the signature above the quote in replies
+
 ## v4.2.0 — 2026-11-16
 
 _LazyVim with the Cyberdeck colorscheme and inline images; Neovim from GitHub releases_
