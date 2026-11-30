@@ -3,6 +3,12 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v4.2.2 — 2026-11-30
+
+_Home backup keeps project files and the /etc copy_
+
+- fix(scripts): stop the home backup dropping source and wiping itself
+
 ## v4.2.1 — 2026-11-23
 
 _Thunderbird replies keep the signature under the reply_
