@@ -125,6 +125,8 @@ The middle row is a revision that let the fan stop entirely. It is in the table 
 
 `etc/modules-load.d/thinkfan.conf` is not decoration. Nothing was loading `thinkpad_acpi` deterministically — udev autoloads it from ACPI enumeration at about 4.3 s, while `thinkfan.service` starts after `basic.target` at about 1.9 s. On a cold boot the daemon died with `ERROR: /proc/acpi/ibm/thermal: No such file or directory` and the fan quietly stayed on the EC curve for the whole session. Listing the module makes `systemd-modules-load.service` load it in early sysinit, which gives the unit's existing `After=systemd-modules-load.service` something real to order against. The drop-in in `etc/systemd/system/thinkfan.service.d/` adds `Restart=on-failure`, which the packaged unit does not set; a killed daemon now comes back in about 9 s instead of leaving the fan on the EC curve until someone notices.
 
+The fan also has to stop during suspend, and thinkfan does not do that on its own. This machine only offers `s2idle`, where the EC stays powered and keeps the last manual level, so the fan ran at level 1 through the whole suspend, in a backpack too. `thinkfan-suspend-fan-off.service` runs before `sleep.target`: it freezes thinkfan, writes `level 0` and then `level auto`. `auto` alone is not reliable: in one of two runs the latching EC curve held ~2370 RPM for two minutes at 33 C, while `level 0` first left the fan at 0 RPM in three of three. From the stopped state the EC still restarts the fan when it heats up (measured: at 62 C under full load), so a laptop that fails to sleep in a bag is still cooled. After resume the unit continues thinkfan and sends it `USR2`, which is what makes it take the fan back.
+
 Three things about this setup are easy to get wrong and all of them fail quietly:
 
 - **`-b-5` in `etc/default/thinkfan` is load-bearing.** The package sensor spikes +9 to +11 C in a single second on background turbo, and thinkfan's default positive bias amplifies those into fan commands — 16 level changes in five idle minutes, including jumps to level 5 and 7 while the CPU was really at 58-62 C. With the negative bias, zero. Do not drop it while tuning thresholds. Note the attached syntax, `-b-5`: `getopt` rejects the spaced form.
@@ -272,7 +274,9 @@ dotfiles/
 │   ├── default/thinkfan     # -s and -b; the bias is part of the curve
 │   ├── modprobe.d/          # fan_control=1
 │   ├── modules-load.d/      # load thinkpad_acpi before thinkfan starts
-│   └── systemd/system/thinkfan.service.d/   # Restart=on-failure
+│   └── systemd/system/
+│       ├── thinkfan.service.d/                 # Restart=on-failure
+│       └── thinkfan-suspend-fan-off.service    # fan off while suspended
 ├── gtk/                     # GTK3/GTK4 colour overrides (Nautilus and other GTK apps)
 ├── firefox/                 # userChrome.css + user.js, linked into the default profile
 ├── chrome-theme/            # Chrome theme; load once via chrome://extensions > Load unpacked

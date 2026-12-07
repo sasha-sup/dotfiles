@@ -1,0 +1,46 @@
+# Stop the fan for the length of a suspend.
+#
+# This machine only offers s2idle, and in s2idle the EC stays powered and keeps
+# whatever fan level it was last given. thinkfan holds the fan in manual mode,
+# and the packaged thinkfan-sleep.service only tells it to tolerate sensor
+# errors, so the fan kept spinning at level 1 (~2400 RPM) through a whole
+# suspend. The thinkpad_acpi watchdog is no rescue either: it is assumed, not
+# measured, to be frozen with the rest of the kernel, and it would only write
+# auto, which is not reliable (below).
+#
+# Before sleep: freeze thinkfan first, so it cannot write a level between our
+# writes and the system freeze, then hand the fan to the EC stopped. Writing
+# auto alone is not reliable: in one of two runs the EC curve kept the speed it
+# inherited and held ~2370 RPM for two minutes at 33 C. Stopping the fan with
+# level 0 first and then switching to auto left it at 0 RPM in three of three
+# runs, still under EC control, so the EC can spin it up again if the machine
+# fails to sleep inside a bag: under full load from that state it restarted the
+# fan at 62 C. Manual level 0 on its own would give up that protection.
+#
+# Both writes always run: if level 0 fails, auto still hands the fan back. A
+# failed write is logged, so it shows up in journalctl -u for this unit. Keep
+# $F bare: systemd would substitute ${F} itself before sh sees it.
+#
+# After resume: StopWhenUnneeded stops this unit once sleep.target goes away.
+# ExecStopPost rather than ExecStop: a start that is cancelled or stopped
+# midway skips ExecStop, and only ExecStopPost still runs - otherwise thinkfan
+# would stay frozen. thinkfan does not reclaim a fan someone else set to auto
+# on its own; it does on USR2. The packaged thinkfan-wakeup.service also sends
+# USR2, but its order against this unit is not guaranteed, so send it here
+# after SIGCONT as well.
+[Unit]
+Description=Hand the fan to the EC so it stops during suspend
+After=thinkfan-sleep.service
+Before=sleep.target
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/bin/pkill -x -STOP thinkfan
+ExecStart=-/bin/sh -c 'F=/proc/acpi/ibm/fan; echo level 0 > $F || echo "level 0 write failed" >&2; sleep 3; echo level auto > $F || echo "level auto write failed, fan may stay manual until resume" >&2'
+ExecStopPost=-/usr/bin/pkill -x -CONT thinkfan
+ExecStopPost=-/usr/bin/pkill -x -USR2 thinkfan
+
+[Install]
+WantedBy=sleep.target

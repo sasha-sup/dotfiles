@@ -272,6 +272,8 @@ if [ "$(cat /sys/class/dmi/id/product_version 2>/dev/null)" = "ThinkPad T14 Gen 
         system_file "$DOTFILES_DIR/etc/modules-load.d/thinkfan.conf"  /etc/modules-load.d/thinkfan.conf
         system_file "$DOTFILES_DIR/etc/systemd/system/thinkfan.service.d/10-restart.conf" \
                     /etc/systemd/system/thinkfan.service.d/10-restart.conf
+        system_file "$DOTFILES_DIR/etc/systemd/system/thinkfan-suspend-fan-off.service" \
+                    /etc/systemd/system/thinkfan-suspend-fan-off.service
 
         # thinkpad_acpi refuses to hand the fan to userspace unless it was
         # loaded with fan_control=1, and it reads that only at load time. The
@@ -286,6 +288,8 @@ if [ "$(cat /sys/class/dmi/id/product_version 2>/dev/null)" = "ThinkPad T14 Gen 
         fi
         sudo systemctl enable thinkfan.service >/dev/null 2>&1 || \
             echo "WARNING: could not enable thinkfan.service."
+        sudo systemctl enable thinkfan-suspend-fan-off.service >/dev/null 2>&1 || \
+            echo "WARNING: could not enable thinkfan-suspend-fan-off.service. Run: sudo systemctl enable thinkfan-suspend-fan-off.service"
         if [ "$SYSTEM_FILES_CHANGED" = 1 ] || ! systemctl is-active --quiet thinkfan.service; then
             sudo systemctl restart thinkfan.service || \
                 echo "WARNING: thinkfan.service did not start. Check with: systemctl status thinkfan"
