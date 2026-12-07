@@ -114,7 +114,7 @@ link "$DOTFILES_DIR/dunst/dunstrc" "$HOME/.config/dunst/dunstrc"
 # flameshot rewrites its own ini, so the colours are set through its CLI
 # instead of linking the file
 if command -v flameshot >/dev/null 2>&1; then
-    flameshot config --maincolor '#ff6159' --contrastcolor '#0e0e17' || true
+    flameshot config --maincolor '#d92826' --contrastcolor '#0a0a0a' || true
 fi
 tb_profile=$(awk -F= '/^Default=/{print $2; exit}' "$HOME/.thunderbird/installs.ini" 2>/dev/null || true)
 if [ -n "$tb_profile" ]; then
@@ -182,6 +182,14 @@ link "$DOTFILES_DIR/wallpapers/1zvHQuC4-lock-1920x1200.png" "$HOME/Pictures/wall
 #          -draw 'rectangle 660,390 1260,830' koi-lanterns-lock-1920x1200.png
 link "$DOTFILES_DIR/wallpapers/koi-lanterns.jpg"                "$HOME/Pictures/wallpapers/koi-lanterns.jpg"
 link "$DOTFILES_DIR/wallpapers/koi-lanterns-lock-1920x1200.png" "$HOME/Pictures/wallpapers/koi-lanterns-lock-1920x1200.png"
+# Scaled down from the 3840x2400 original (Padgriffin) to exactly the panel
+# size, so lock.sh uses this file as is and needs no lock copy:
+#   magick "T14 Gen 4 Padgriffin.png" -filter Lanczos -resize 1920x1200! \
+#          thinkpad-t14-gen4.png
+link "$DOTFILES_DIR/wallpapers/thinkpad-t14-gen4.png" "$HOME/Pictures/wallpapers/thinkpad-t14-gen4.png"
+# kitty's background (kitty/kitty.conf); kitty cannot blur, so it is baked in:
+#   magick thinkpad-t14-gen4.png -blur 0x6 thinkpad-t14-gen4-blur.png
+link "$DOTFILES_DIR/wallpapers/thinkpad-t14-gen4-blur.png" "$HOME/Pictures/wallpapers/thinkpad-t14-gen4-blur.png"
 
 # --- Scripts ---
 SCRIPTS_DIR="$HOME/.local/bin"

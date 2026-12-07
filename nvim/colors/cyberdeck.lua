@@ -13,22 +13,22 @@ vim.o.background = "dark"
 
 base16.setup({
   palette = {
-    base00 = "#0e0e17", -- background
-    base01 = "#161625", -- statusline, popups (kitty color0)
-    base02 = "#172c2e", -- selection
-    base03 = "#757575", -- comments (kitty color8)
-    base04 = "#8b939b", -- dim UI text, between comments and body text
-    base05 = "#c0c8cf", -- body text, variables
-    base06 = "#e0e6eb",
+    base00 = "#0a0a0a", -- background
+    base01 = "#161616", -- statusline, popups (kitty color0)
+    base02 = "#2a2a2a", -- selection
+    base03 = "#6a6a6a", -- comments, one step above kitty color8 to stay legible
+    base04 = "#8a8a8a", -- dim UI text, between comments and body text
+    base05 = "#e6e6e6", -- body text, variables
+    base06 = "#eeeeee",
     base07 = "#ffffff",
-    base08 = "#ff6159", -- tags, headings
-    base09 = "#c583ff", -- numbers, constants
-    base0A = "#ffd741", -- types, classes
-    base0B = "#1ded83", -- strings
-    base0C = "#29ffb9", -- escapes, regex
-    base0D = "#5ef6ff", -- functions
-    base0E = "#ff6159", -- keywords
-    base0F = "#ae3b36", -- operators, punctuation
+    base08 = "#ff5c59", -- tags, headings
+    base09 = "#8fc0bc", -- numbers, constants
+    base0A = "#c9a85c", -- types, classes
+    base0B = "#80b366", -- strings
+    base0C = "#a0d488", -- escapes, regex
+    base0D = "#8faacb", -- functions
+    base0E = "#bc97b6", -- keywords: not red, which marks errors and deletions
+    base0F = "#8a8a8a", -- operators, punctuation
   },
   use_cterm = true,
 })
@@ -39,9 +39,9 @@ local hl = function(group, spec)
   vim.api.nvim_set_hl(0, group, spec)
 end
 
--- Transparent editor area: kitty draws the koi-lanterns wallpaper behind the
--- text, and a solid background here would cover it. Floats keep base01 so
--- completion menus stay readable over a busy image.
+-- Transparent editor area: kitty draws the ThinkPad wallpaper behind the text,
+-- and a solid background here would cover it. Floats keep base01 so
+-- completion menus stand out from the line art behind them.
 for _, group in ipairs({
   "Normal",
   "NormalNC",
@@ -60,15 +60,15 @@ for _, group in ipairs({
 end
 
 -- Matches editorLineNumber.* and lineHighlightBackground in the VS Code theme.
-hl("LineNr", { fg = "#431618" })
-hl("CursorLineNr", { fg = "#ff6159", bold = true })
-hl("CursorLine", { bg = "#121221" })
-hl("CursorLineSign", { bg = "#121221" })
-hl("CursorLineFold", { bg = "#121221" })
+hl("LineNr", { fg = "#5a5a5a" })
+hl("CursorLineNr", { fg = "#ff5c59", bold = true })
+hl("CursorLine", { bg = "#161616" })
+hl("CursorLineSign", { bg = "#161616" })
+hl("CursorLineFold", { bg = "#161616" })
 
 -- variable.parameter in the VS Code theme
-hl("@variable.parameter", { fg = "#ffb3ad" })
-hl("@variable.builtin", { fg = "#ff7167" })
-hl("@constant", { fg = "#ff7167" })
-hl("@property", { fg = "#52dddf" })
-hl("@punctuation.bracket", { fg = "#c0c8cf" })
+hl("@variable.parameter", { fg = "#f08a88" })
+hl("@variable.builtin", { fg = "#bc97b6" })
+hl("@constant", { fg = "#8fc0bc" })
+hl("@property", { fg = "#6fa3a0" })
+hl("@punctuation.bracket", { fg = "#e6e6e6" })

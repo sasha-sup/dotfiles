@@ -15,7 +15,9 @@ i3wm rice on Debian Trixie (ThinkPad T14)
 - **Shell:** Zsh + Oh My Zsh + Powerlevel10k + fzf
 - **Font:** JetBrainsMono Nerd Font
 - **Emoji:** Noto Color Emoji via fontconfig fallback
-- **Wallpaper:** Koi and paper lanterns over a Night City street (`wallpapers/koi-lanterns.jpg`)
+- **Wallpaper:** Exploded line drawing of the ThinkPad T14 Gen 4 on black (`wallpapers/thinkpad-t14-gen4.png`)
+- **Palette:** black and neutral greys, with the TrackPoint red (`#d92826`) used only for what is focused,
+  selected or urgent. Terminal ANSI colours are muted so code stays readable.
 
 ## Polybar Modules
 

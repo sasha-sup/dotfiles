@@ -44,8 +44,9 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- $HOME/.local/bin/lock.sh
 # sasha
 # defailt debial wallpaper
 # exec_always feh --bg-scale /usr/share/images/desktop-base/default
-# the picture is 21:9 and the panel is 16:10, so fill-crop instead of stretch
-exec_always feh --bg-fill $HOME/Pictures/wallpapers/koi-lanterns.jpg
+# fill-crop instead of stretch: the picture is 16:10 like the panel, but the
+# external monitor is not
+exec_always feh --bg-fill $HOME/Pictures/wallpapers/thinkpad-t14-gen4.png
 # The empty -option clears whatever Xorg set at device add, otherwise setxkbmap
 # merges the old set into the new one and the dropped toggle keeps firing too.
 #
@@ -104,22 +105,22 @@ for_window [all] border pixel 2
 # Отступы между окнами.
 # В i3 зазор у края экрана = outer + inner, поэтому outer 0 даёт ровно 8 px
 # слева, справа и снизу — столько же, сколько между самими окнами.
-# gaps top = offset-y полибара (8) + его высота (29) + 8 = 45, минус inner 8.
+# gaps top = offset-y полибара (0) + его высота (29) + 8 = 37, минус inner 8.
 gaps inner 8
 gaps outer 0
-gaps top 37
+gaps top 29
 # smart_borders on
 # smart_gaps on
 
 # Цвета окон
 # class                 border  backgr  text    indicator child_border
-# Палитра HUD Cyberpunk 2077: бирюзовый — выбранное, красный — всё остальное.
-client.focused          #5ef6ff #172c2e #5ef6ff #ff6159   #5ef6ff
-client.focused_inactive #ae3b36 #121221 #ae3b36 #ae3b36   #ae3b36
-client.unfocused        #431618 #0e0e17 #ae3b36 #121221   #431618
-client.urgent           #ff3e34 #8e272a #ffffff #ff3e34   #ff3e34
-client.placeholder      #000000 #0e0e17 #ffffff #000000   #0e0e17
-client.background       #0e0e17
+# Палитра ThinkPad: красный — выбранное, серый — всё остальное.
+client.focused          #d92826 #2a2a2a #ff5c59 #b8b8b8   #d92826
+client.focused_inactive #5a5a5a #161616 #9a9a9a #5a5a5a   #5a5a5a
+client.unfocused        #3a3a3a #0a0a0a #9a9a9a #161616   #3a3a3a
+client.urgent           #ff5c59 #7a1a19 #ffffff #ff5c59   #ff5c59
+client.placeholder      #000000 #0a0a0a #ffffff #000000   #0a0a0a
+client.background       #0a0a0a
 
 # start a terminal
 set $terminal kitty

@@ -15,11 +15,10 @@ set -euo pipefail
 # never get drawn on the panel, and the part that repeats shows up as a second
 # seam two thirds down the laptop screen.
 #
-# Same picture as the desktop, not dimmed or blurred, with one dark plate baked
-# in behind the text: over the bright lanterns the date and layout readout were
-# unreadable at any weight. The plate spans 660..1260 x 390..830, which covers
-# iy-120 (clock) to iy+200 (modif) below; move the text and it has to move too.
-image="$HOME/Pictures/wallpapers/koi-lanterns-lock-1920x1200.png"
+# The desktop picture itself: it is stored at the panel size, so there is no
+# separate lock copy. It needs no dark plate behind the text: the middle of
+# this wallpaper is already empty black, and the line art starts right of x=1140.
+image="$HOME/Pictures/wallpapers/thinkpad-t14-gen4.png"
 
 # i3lock-color is built from source (scripts/i3lock-color-install.sh), not
 # packaged, so a dist-upgrade that moves a library ABI can leave it unable to
@@ -37,9 +36,10 @@ if ! command -v i3lock-color >/dev/null 2>&1; then
     exec i3lock --nofork --image "$image" --tiling
 fi
 
-# Colours are the polybar palette (Cyberpunk 2077 HUD): 8e272a primary,
-# ff6159 red text, ae3b36 muted red, 5ef6ff cyan while verifying, ff3e34
-# alert, ffd741 yellow for the caps lock warning. i3lock-color wants RRGGBBAA.
+# Colours are the polybar palette (ThinkPad): 3a3a3a bar base, d92826 the
+# TrackPoint red while typing, e6e6e6 text and while verifying, 9a9a9a dim text,
+# ff5c59 wrong, c9a85c yellow for the caps lock warning. i3lock-color wants
+# RRGGBBAA.
 #
 # --bar-indicator replaces the default ring with a bar. One minibar, a base only
 # 4px thick, so it reads as a line under the text rather than a widget: the ring
@@ -62,7 +62,7 @@ fi
 # rather than behind it, so on 17-20pt mono it eats the glyph and reads worse
 # than no outline at all — tried at 2px, then at 1px, both looked hollow. At
 # 56pt the stroke is a small fraction of the stem, so the clock keeps it. The
-# dimmed wallpaper is what actually carries legibility here.
+# black wallpaper is what actually carries legibility here.
 #
 # --keylayout matters here specifically: the layout is us,ru, and without it a
 # password typed in the wrong group just reads as "wrong" with no clue why.
@@ -94,22 +94,22 @@ exec i3lock-color \
     --clock --indicator --ind-pos "x+w/2:y+600" \
     --bar-indicator --bar-count 1 --bar-orientation horizontal \
     --bar-total-width 420 --bar-base-width 4 --bar-max-height 20 \
-    --bar-pos "ix-210:iy+120" --bar-color 8e272acc \
-    --ring-color ff6159ff --ringver-color 5ef6ffff --ringwrong-color ff3e34ff \
+    --bar-pos "ix-210:iy+120" --bar-color 3a3a3acc \
+    --ring-color d92826ff --ringver-color e6e6e6ff --ringwrong-color ff5c59ff \
     --time-str "%H:%M" --time-size 56 --time-pos "ix:iy-120" \
-    --time-color ff6159ff --time-font "JetBrainsMono Nerd Font" \
-    --timeoutline-color 0e0e17cc --timeoutline-width 2 \
+    --time-color e6e6e6ff --time-font "JetBrainsMono Nerd Font" \
+    --timeoutline-color 0a0a0acc --timeoutline-width 2 \
     --date-str "%A, %d %B" --date-size 20 --date-pos "ix:iy-20" \
-    --date-color ae3b36ff --date-font "JetBrainsMono Nerd Font" \
+    --date-color 9a9a9aff --date-font "JetBrainsMono Nerd Font" \
     --greeter-text "$(id -un)" --greeter-size 18 --greeter-pos "ix:iy+22" \
-    --greeter-color c0c8cfff --greeter-font "JetBrainsMono Nerd Font" \
+    --greeter-color b8b8b8ff --greeter-font "JetBrainsMono Nerd Font" \
     --keylayout 1 --layout-size 17 --layout-pos "ix:iy+60" \
-    --layout-color ae3b36ff --layout-font "JetBrainsMono Nerd Font" \
+    --layout-color 9a9a9aff --layout-font "JetBrainsMono Nerd Font" \
     --verif-text "verifying…" --verif-size 16 --verif-pos "ix:iy+170" \
-    --verif-color 5ef6ffff --verif-font "JetBrainsMono Nerd Font" \
+    --verif-color e6e6e6ff --verif-font "JetBrainsMono Nerd Font" \
     --wrong-text "wrong" --wrong-size 16 --wrong-pos "ix:iy+170" \
-    --wrong-color ff3e34ff --wrong-font "JetBrainsMono Nerd Font" \
+    --wrong-color ff5c59ff --wrong-font "JetBrainsMono Nerd Font" \
     --noinput-text "no input" \
-    --modif-color ffd741ff --modif-size 15 --modif-pos "ix:iy+200" \
+    --modif-color c9a85cff --modif-size 15 --modif-pos "ix:iy+200" \
     --show-failed-attempts \
     --pass-media-keys --pass-volume-keys --pass-screen-keys

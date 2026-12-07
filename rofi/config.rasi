@@ -1,4 +1,4 @@
-/* rofi Cyberpunk 2077 HUD theme — matches kitty/polybar/i3 palette */
+/* rofi ThinkPad theme — matches kitty/polybar/i3 palette */
 configuration {
     modi:                "drun,run,window";
     show-icons:          true;
@@ -9,16 +9,16 @@ configuration {
 }
 
 * {
-    bg:        #0e0e17;
-    bg-alt:    #121221;
-    /* the game draws menu text in its HUD red, not in white */
-    fg:        #ff6159;
-    fg-dim:    #ae3b36;
-    accent:    #ff6159;
-    accent2:   #ff7167;
-    /* selection is the game's hover: cyan text on a dark cyan field */
-    select:    #5ef6ff;
-    select-bg: #172c2e;
+    bg:        #0a0a0a;
+    bg-alt:    #161616;
+    /* grey body text; white is kept for nothing, red for the selection */
+    fg:        #b8b8b8;
+    fg-dim:    #5a5a5a;
+    accent:    #b8b8b8;
+    accent2:   #ff5c59;
+    /* selection: red text on a dark grey field, the only red in the list */
+    select:    #ff5c59;
+    select-bg: #2a2a2a;
 
     background-color: transparent;
     text-color:       @fg;
@@ -41,7 +41,7 @@ mainbox {
 inputbar {
     background-color: @bg-alt;
     border-radius:    0;
-    /* red stripe on the left edge, the way the in-game Arasaka terminals mark input */
+    /* grey stripe on the left edge marks the input field */
     border:           0 0 0 3px;
     border-color:     @accent;
     padding:          10px 14px;
@@ -83,11 +83,11 @@ element {
 
 /* все невыделенные состояния — светлый текст на тёмном фоне */
 element normal.normal    { background-color: @bg; text-color: @fg; }
-element normal.urgent    { background-color: @bg; text-color: @accent; }
-element normal.active    { background-color: @bg; text-color: @accent2; }
+element normal.urgent    { background-color: @bg; text-color: @accent2; }
+element normal.active    { background-color: @bg; text-color: #e6e6e6; }
 element alternate.normal { background-color: @bg; text-color: @fg; }
-element alternate.urgent { background-color: @bg; text-color: @accent; }
-element alternate.active { background-color: @bg; text-color: @accent2; }
+element alternate.urgent { background-color: @bg; text-color: @accent2; }
+element alternate.active { background-color: @bg; text-color: #e6e6e6; }
 
 /* выделенное — как наведение в игре: бирюзовый текст и полоса слева */
 element selected.normal  { background-color: @select-bg; text-color: @select; border: 0 0 0 3px; border-color: @select; }
