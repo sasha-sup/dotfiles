@@ -1,7 +1,7 @@
 {
   "name": "cyberdeck-theme",
   "displayName": "Cyberdeck",
-  "description": "Cyberpunk 2077 HUD palette, matching polybar, rofi, i3 and kitty",
+  "description": "ThinkPad greys and TrackPoint red, matching polybar, rofi, i3 and kitty",
   "version": "1.0.0",
   "publisher": "local",
   "engines": { "vscode": "^1.70.0" },
