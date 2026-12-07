@@ -64,6 +64,18 @@ print_battery_status() {
         bat_status_display="󰂎"
         output="${bat_status_display} ${percentage}%"
     fi
+    # Colour only the leading icon, like the other bar modules: green, amber
+    # under 40 %, red under 20 % while discharging. Polybar reads %{F} tags
+    # from script output.
+    icon_color="#a0d488"
+    if [[ "$state" == "discharging" ]]; then
+        if [[ "$percentage" -lt 20 ]]; then
+            icon_color="#ff5c59"
+        elif [[ "$percentage" -lt 40 ]]; then
+            icon_color="#dec07a"
+        fi
+    fi
+    output="%{F${icon_color}}${output/ /%{F-\} }"
     echo "$output" > "$bat_output_file"
 }
 
