@@ -3,6 +3,15 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.0.0 — 2026-12-07
+
+_ThinkPad T14 Gen 4 line-art wallpaper, black and grey palette with one TrackPoint red_
+
+- fix(etc): stop the fan while suspended
+- feat(theme): retint the desktop to a ThinkPad palette
+- feat(theme): carry the ThinkPad palette into GTK, Qt, browsers and apps
+- chore(screenshots): regenerate for the ThinkPad theme
+
 ## v4.2.2 — 2026-11-30
 
 _Home backup keeps project files and the /etc copy_
