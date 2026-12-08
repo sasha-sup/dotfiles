@@ -3,6 +3,15 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.0.1 — 2026-12-08
+
+_Colour-coded bar icons, prompt and battery; see-through bar again_
+
+- feat(polybar): give each module icon its own hue
+- feat(scripts): colour the battery icon by charge level
+- feat(zsh): colour the prompt segments
+- style(polybar): make the bar 70% opaque again
+
 ## v5.0.0 — 2026-12-07
 
 _ThinkPad T14 Gen 4 line-art wallpaper, black and grey palette with one TrackPoint red_
