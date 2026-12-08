@@ -100,7 +100,8 @@ Every tracked file is symlinked into place, so the live config and the repo are 
 Firefox and Thunderbird get their theme only in a profile that already exists, so on a fresh system
 open each once, close it, and rerun `./install.sh`. Two apps cannot be themed from a file on disk:
 load `chrome-theme/` in Chrome via `chrome://extensions` → Developer mode → Load unpacked, and open
-`telegram/cyberdeck.tdesktop-palette` from any Telegram chat and press Apply. Log out and back in
+`telegram/cyberdeck.tdesktop-theme` from any Telegram chat and press Apply (it is the palette plus the
+blurred wallpaper; rerun `telegram/build-theme.sh` after editing the palette). Log out and back in
 once so `~/.xprofile` sets the Qt theme for Dolphin.
 
 If a real file already exists where a symlink should go, `install.sh` moves it to `<file>.bak-<timestamp>` instead of deleting it, then links. Rerunning the script is safe and idempotent.
@@ -286,7 +287,7 @@ dotfiles/
 ├── nvim/                    # LazyVim starter, Cyberdeck colorscheme; linked to ~/.config/nvim
 ├── dunst/dunstrc            # notifications
 ├── thunderbird/             # userChrome.css + user.js, linked into the default profile
-├── telegram/                # palette; send to Saved Messages, open it, Apply
+├── telegram/                # palette + wallpaper theme; send to Saved Messages, open it, Apply
 ├── kde/                     # KDE colour scheme for Dolphin (needs plasma-integration)
 ├── x11/xprofile             # session env (QT_QPA_PLATFORMTHEME=kde), linked to ~/.xprofile
 ├── xdg-desktop-portal/      # pins the GTK portal backend for the i3 session

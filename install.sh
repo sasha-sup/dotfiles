@@ -121,8 +121,8 @@ if [ -n "$tb_profile" ]; then
     link "$DOTFILES_DIR/thunderbird/userChrome.css" "$HOME/.thunderbird/$tb_profile/chrome/userChrome.css"
     link "$DOTFILES_DIR/thunderbird/user.js"        "$HOME/.thunderbird/$tb_profile/user.js"
 fi
-# Telegram has no config file for this: apply telegram/cyberdeck.tdesktop-palette
-# once by opening it from any chat.
+# Telegram has no config file for this: apply telegram/cyberdeck.tdesktop-theme
+# (palette + wallpaper, rebuilt by telegram/build-theme.sh) once by opening it from any chat.
 ff_profile=$(awk -F= '/^Default=/{print $2; exit}' "$HOME/.mozilla/firefox/installs.ini" 2>/dev/null || true)
 if [ -n "$ff_profile" ]; then
     link "$DOTFILES_DIR/firefox/userChrome.css" "$HOME/.mozilla/firefox/$ff_profile/chrome/userChrome.css"
