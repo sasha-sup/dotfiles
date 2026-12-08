@@ -1,6 +1,7 @@
 // Telegram Desktop palette in the bar's colours (ThinkPad greys and red, see
 // polybar/config.ini). Built from Telegram's own night theme with its blues
-// moved to the TrackPoint red and the main roles set exactly.
+// moved to the TrackPoint red, the main roles set exactly, and the green and
+// peer colours taken from the bar module hues (kitty normal/bright pairs).
 // Apply: send this file to Saved Messages, open it, press Apply.
 windowBg: #0a0a0a; // white: fallback for background
 windowFg: #e6e6e6; // black: fallback for text
@@ -13,7 +14,7 @@ windowBoldFg: #e6e6e6; // dark gray: fallback for bold text
 windowBoldFgOver: #e9e9e9; // dark gray: fallback for bold text with mouse over
 windowBgActive: #874544; // bright blue: fallback for blue filled active areas
 windowFgActive: #ffffff; // white: fallback for text on active areas
-windowActiveTextFg: #7fa07a; // online blue: fallback for active text like online status
+windowActiveTextFg: #a0d488; // online blue: fallback for active text like online status
 windowShadowFg: #000000; // black: fallback for shadow
 windowShadowFgFallback: #1a1a1a; // gray: fallback for shadow without opacity
 shadowFg: #05050556; // most shadows (including opacity)
@@ -101,7 +102,7 @@ cancelIconFg: #7d7d7d; // default for settings close icon and box search cancel 
 cancelIconFgOver: #dcdcdc; // default for settings close icon and box search cancel icon with mouse over
 boxBg: #1a1a1a; // box background
 boxTextFg: windowFg; // box text
-boxTextFgGood: #7fa07a; // accepted box text (like when choosing username that is not occupied)
+boxTextFgGood: #a0d488; // accepted box text (like when choosing username that is not occupied)
 boxTextFgError: #d04b49; // rejecting box text (like when choosing username that is occupied)
 boxTitleFg: #ebebeb; // box title text
 boxSearchBg: #1a1a1a; // box search field background (like in contacts box)
@@ -114,7 +115,7 @@ contactsBgOver: #2c2c2c; // contacts (and some other) box row background with mo
 contactsNameFg: boxTextFg; // contacts (and some other) box row name text
 contactsStatusFg: #797979; // contacts (and some other) box row additional text (like last seen stamp)
 contactsStatusFgOver: #797979; // contacts (and some other) box row additional text (like last seen stamp) with mouse over
-contactsStatusFgOnline: #7fa07a; // contacts (and some other) box row active additional text (like online status)
+contactsStatusFgOnline: #a0d488; // contacts (and some other) box row active additional text (like online status)
 photoCropFadeBg: layerBg; // avatar crop box fade background (when choosing a new photo in Settings or for a group)
 photoCropPointFg: #ffffff7f; // avatar crop box corner rectangles (when choosing a new photo in Settings or for a group)
 callArrowFg: #b7312f; // received phone call arrow (in calls list box)
@@ -147,7 +148,7 @@ dialogsUnreadBg: #b8b8b8; // chat list unread badge background for not muted cha
 dialogsUnreadBgMuted: #545454; // chat list unread badge background for muted chat
 dialogsUnreadFg: #0a0a0a; // chat list unread badge text
 dialogsBgOver: #2b2b2b; // chat list background with mouse over
-dialogsOnlineBadgeFg: #7fa07a; // chat list online status
+dialogsOnlineBadgeFg: #a0d488; // chat list online status
 dialogsNameFgOver: windowBoldFgOver; // chat list name text with mouse over
 dialogsChatIconFgOver: dialogsNameFgOver; // chat list group or channel icon with mouse over
 dialogsDateFgOver: #969696; // chat list date text with mouse over
@@ -219,15 +220,15 @@ historyUnreadBarBorder: #05050500; // new unread messages bar shadow
 historyUnreadBarFg: #ffffff; // new unread messages bar text
 historyForwardChooseBg: #0000004c; // forwarding messages in a large window size "choose recipient" background
 historyForwardChooseFg: windowFgActive; // forwarding messages in a large window size "choose recipient" text
-historyPeer1NameFg: #ef6f6d; // red group member name
+historyPeer1NameFg: #ff5c59; // red group member name
 historyPeer1NameFgSelected: #ffffff; // red group member name in a selected message
-historyPeer1UserpicBg: #f36c6a; // red userpic background
-historyPeer2NameFg: #9dc69d; // green group member name
+historyPeer1UserpicBg: #d92826; // red userpic background
+historyPeer2NameFg: #a0d488; // green group member name
 historyPeer2NameFgSelected: #ffffff; // green group member name in a selected message
-historyPeer2UserpicBg: #9ab382; // green userpic background
-historyPeer3NameFg: #c9b186; // yellow group member name
+historyPeer2UserpicBg: #80b366; // green userpic background
+historyPeer3NameFg: #dec07a; // yellow group member name
 historyPeer3NameFgSelected: #ffffff; // yellow group member name in a selected message
-historyPeer3UserpicBg: #c7bb95; // yellow userpic background (actually unused)
+historyPeer3UserpicBg: #c9a85c; // yellow userpic background (actually unused)
 historyPeer4NameFg: #8faacb; // blue group member name
 historyPeer4NameFgSelected: #ffffff; // blue group member name in a selected message
 historyPeer4UserpicBg: #6f8faf; // blue userpic background
@@ -244,9 +245,9 @@ historyPeer8NameFg: #cda684; // orange group member name
 historyPeer8NameFgSelected: #ffffff; // orange group member name in a selected message
 historyPeer8UserpicBg: #d1b388; // orange userpic background
 historyPeerUserpicFg: windowFgActive; // default userpic initials
-historyPeer1UserpicBg2: #c95351; // the second red userpic background
-historyPeer2UserpicBg2: #659964; // the second green userpic background
-historyPeer3UserpicBg2: #c7bb95; // the second yellow userpic background (actually unused)
+historyPeer1UserpicBg2: #b90806; // the second red userpic background
+historyPeer2UserpicBg2: #609346; // the second green userpic background
+historyPeer3UserpicBg2: #a9883c; // the second yellow userpic background (actually unused)
 historyPeer4UserpicBg2: #4f6f8f; // the second blue userpic background
 historyPeer5UserpicBg2: #8984bc; // the second purple userpic background
 historyPeer6UserpicBg2: #805a7a; // the second pink userpic background
@@ -435,9 +436,9 @@ callNameFg: #ffffff; // phone call popup name text
 callFingerprintBg: #00000066; // phone call popup emoji fingerprint background
 callStatusFg: #ababab; // phone call popup status text
 callIconFg: #ffffff; // phone call popup answer, hangup and mute mic icon
-callAnswerBg: #7fa07a; // phone call popup answer button background
+callAnswerBg: #80b366; // phone call popup answer button background
 callAnswerRipple: #6f8f6a; // phone call popup answer button ripple effect
-callAnswerBgOuter: #7fa07a26; // phone call popup answer button outer ripple effect
+callAnswerBgOuter: #80b36626; // phone call popup answer button outer ripple effect
 callHangupBg: #c25250; // phone call popup hangup button background
 callHangupRipple: #c04d4b; // phone call popup hangup button ripple effect
 callCancelBg: #ffffff; // phone call popup line busy cancel button background
