@@ -222,6 +222,11 @@ for size in 128x128 256x256 512x512 1024x1024; do
          "$ICONS_DIR/$size/apps/ledger-live-desktop.png"
 done
 
+sed "s|@HOME@|$HOME|g" "$DOTFILES_DIR/applications/qunleashed.desktop.in" \
+    > "$APPS_DIR/qunleashed.desktop"
+link "$DOTFILES_DIR/icons/hicolor/512x512/apps/com.darkflippers.qunleashed.png" \
+     "$ICONS_DIR/512x512/apps/com.darkflippers.qunleashed.png"
+
 # --- Lock screen ---
 # scripts/lock.sh degrades to the packaged i3lock without this, so a failure
 # here is cosmetic, not a machine that suspends unlocked.
@@ -235,6 +240,13 @@ if [ ! -x "$HOME/.local/bin/ledger" ]; then
     echo "Installing Ledger Live Desktop AppImage..."
     "$DOTFILES_DIR/scripts/ledger-install.sh" || \
         echo "WARNING: Ledger install failed. Run manually: $DOTFILES_DIR/scripts/ledger-install.sh"
+fi
+
+# qunleashed.sh also updates on every launch; this only makes the first start fast.
+if [ ! -x "$HOME/.local/opt/qunleashed/qunleashed" ]; then
+    echo "Installing qUnleashed..."
+    "$DOTFILES_DIR/scripts/qunleashed.sh" --update || \
+        echo "WARNING: qUnleashed install failed. Run manually: $DOTFILES_DIR/scripts/qunleashed.sh --update"
 fi
 
 # --- Neovim (LazyVim) ---
