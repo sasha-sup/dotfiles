@@ -13,7 +13,8 @@ i3wm rice on Debian Trixie (ThinkPad T14)
 - **Terminal:** Kitty
 - **Launcher:** Rofi
 - **Shell:** Zsh + Oh My Zsh + Powerlevel10k + fzf
-- **Font:** JetBrainsMono Nerd Font
+- **Fonts:** Inter for apps, IBM Plex Mono (`BlexMono Nerd Font`) for the terminal, bar, i3, Rofi,
+  notifications and the lock screen
 - **Emoji:** Noto Color Emoji via fontconfig fallback
 - **Wallpaper:** Exploded line drawing of the ThinkPad T14 Gen 4 on black (`wallpapers/thinkpad-t14-gen4.png`)
 - **Palette:** black and neutral greys, with the TrackPoint red (`#d92826`) used only for what is focused,
@@ -74,10 +75,10 @@ Plus `polybar/wifi-menu.sh` — rofi-based wifi picker launched from the polybar
 ```bash
 sudo apt install git curl zsh i3 polybar picom kitty rofi feh flameshot dunst \
     xss-lock i3lock autorandr blueman network-manager brightnessctl \
-    pulseaudio-utils fonts-noto-color-emoji fzf
+    pulseaudio-utils fonts-noto-color-emoji fonts-inter fzf
 ```
 
-JetBrainsMono Nerd Font is not a package: `install.sh` fetches it from the nerd-fonts release.
+JetBrainsMono and BlexMono Nerd Font are not packages: `install.sh` fetches them from the nerd-fonts release.
 
 ## Install
 

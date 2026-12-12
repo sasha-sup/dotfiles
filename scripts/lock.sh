@@ -97,18 +97,18 @@ exec i3lock-color \
     --bar-pos "ix-210:iy+120" --bar-color 3a3a3acc \
     --ring-color d92826ff --ringver-color e6e6e6ff --ringwrong-color ff5c59ff \
     --time-str "%H:%M" --time-size 56 --time-pos "ix:iy-120" \
-    --time-color e6e6e6ff --time-font "JetBrainsMono Nerd Font" \
+    --time-color e6e6e6ff --time-font "BlexMono Nerd Font" \
     --timeoutline-color 0a0a0acc --timeoutline-width 2 \
     --date-str "%A, %d %B" --date-size 20 --date-pos "ix:iy-20" \
-    --date-color 9a9a9aff --date-font "JetBrainsMono Nerd Font" \
+    --date-color 9a9a9aff --date-font "BlexMono Nerd Font" \
     --greeter-text "$(id -un)" --greeter-size 18 --greeter-pos "ix:iy+22" \
-    --greeter-color b8b8b8ff --greeter-font "JetBrainsMono Nerd Font" \
+    --greeter-color b8b8b8ff --greeter-font "BlexMono Nerd Font" \
     --keylayout 1 --layout-size 17 --layout-pos "ix:iy+60" \
-    --layout-color 9a9a9aff --layout-font "JetBrainsMono Nerd Font" \
+    --layout-color 9a9a9aff --layout-font "BlexMono Nerd Font" \
     --verif-text "verifying…" --verif-size 16 --verif-pos "ix:iy+170" \
-    --verif-color e6e6e6ff --verif-font "JetBrainsMono Nerd Font" \
+    --verif-color e6e6e6ff --verif-font "BlexMono Nerd Font" \
     --wrong-text "wrong" --wrong-size 16 --wrong-pos "ix:iy+170" \
-    --wrong-color ff5c59ff --wrong-font "JetBrainsMono Nerd Font" \
+    --wrong-color ff5c59ff --wrong-font "BlexMono Nerd Font" \
     --noinput-text "no input" \
     --modif-color c9a85cff --modif-size 15 --modif-pos "ix:iy+200" \
     --show-failed-attempts \

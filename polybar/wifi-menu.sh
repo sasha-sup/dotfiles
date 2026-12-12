@@ -40,7 +40,7 @@ ${ssid_list}"
 fi
 
 chosen=$(printf "%s" "$menu" | rofi -dmenu -i -p "WiFi" \
-    -font "JetBrainsMono Nerd Font 12" \
+    -font "BlexMono Nerd Font 12" \
     -theme-str 'window { width: 30%; }')
 
 [[ -z "$chosen" ]] && exit 0

@@ -17,7 +17,7 @@
     gap_size = 6
     separator_color = frame
     corner_radius = 0
-    font = JetBrainsMono Nerd Font 11
+    font = BlexMono Nerd Font 11
     format = "<b>%s</b>\n%b"
     icon_position = left
     max_icon_size = 48

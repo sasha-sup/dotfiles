@@ -55,6 +55,8 @@ link "$DOTFILES_DIR/rofi/config.rasi"     "$HOME/.config/rofi/config.rasi"
 link "$DOTFILES_DIR/nvim"                 "$HOME/.config/nvim"
 link "$DOTFILES_DIR/fontconfig/conf.d/01-prefer-color-emoji.conf" \
      "$HOME/.config/fontconfig/conf.d/01-prefer-color-emoji.conf"
+link "$DOTFILES_DIR/fontconfig/conf.d/50-default-families.conf" \
+     "$HOME/.config/fontconfig/conf.d/50-default-families.conf"
 # Saved autorandr profiles are EDID-specific and stay machine-local, but the
 # hook that re-asserts the single-external-output rule is shared.
 link "$DOTFILES_DIR/autorandr/postswitch.d/10-single-external-output" \
@@ -72,6 +74,11 @@ fi
 link "$DOTFILES_DIR/gtk/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
 link "$DOTFILES_DIR/gtk/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
+# The UI font: settings.ini reaches plain GTK apps, gsettings the ones that ask
+# the desktop portal.
+link "$DOTFILES_DIR/gtk/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+link "$DOTFILES_DIR/gtk/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
+gsettings set org.gnome.desktop.interface font-name 'Inter 10' || true
 # Dolphin reads this only through the plasma-integration Qt theme, which
 # x11/xprofile selects for the session; without both the scheme has no effect.
 if ! dpkg -s plasma-integration >/dev/null 2>&1; then
@@ -87,6 +94,10 @@ link "$DOTFILES_DIR/kde/Cyberdeck.colors" "$HOME/.local/share/color-schemes/Cybe
 # file, so every key is copied in, the way Plasma applies a scheme. kdeglobals
 # is not linked: KDE apps rewrite it with their own state.
 if command -v kwriteconfig6 >/dev/null 2>&1; then
+    # The Qt theme has its own built-in font and ignores fontconfig's default
+    for key in font menuFont toolBarFont; do
+        kwriteconfig6 --file kdeglobals --group General --key "$key" "Inter,10,-1,5,400,0,0,0,0,0"
+    done
     group=
     while IFS= read -r line; do
         case "$line" in
@@ -323,22 +334,34 @@ for font in "$DOTFILES_DIR"/fonts/*.ttf; do
     [ -e "$font" ] || continue
     link "$font" "$FONT_DIR/$(basename "$font")"
 done
-# JetBrainsMono Nerd Font carries the bar's icons and every UI font here; the
-# Debian fonts-jetbrains-mono package has no icon glyphs. 96 files, too many to
-# track, so it comes from the nerd-fonts release, checked against its SHA-256.txt.
-if ! fc-list | grep -q 'JetBrainsMono Nerd Font'; then
-    echo "Installing JetBrainsMono Nerd Font..."
+# BlexMono (IBM Plex Mono) is the font of the terminal, bar and desktop, with the
+# bar's icons. JetBrainsMono was that font before; it stays so that
+# "dotfiles-version.sh switch" to an older look still finds it. The Debian
+# packages of either have no icon glyphs. Too many files to track, so they come from the nerd-fonts
+# release, checked against its SHA-256.txt.
+# nerd_font FAMILY ARCHIVE — the archive name does not always match the family.
+nerd_font() {
+    local family="$1" archive="$2.tar.xz" nf_tmp
+    local nf_url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
+    if fc-list | grep "$family" >/dev/null; then return 0; fi
+    echo "Installing $family..."
     nf_tmp="$(mktemp -d)"
-    nf_url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download"
-    if curl -fsSL -o "$nf_tmp/JetBrainsMono.tar.xz" "$nf_url/JetBrainsMono.tar.xz" &&
+    if curl -fsSL -o "$nf_tmp/$archive" "$nf_url/$archive" &&
        curl -fsSL -o "$nf_tmp/SHA-256.txt" "$nf_url/SHA-256.txt" &&
-       (cd "$nf_tmp" && grep ' JetBrainsMono\.tar\.xz$' SHA-256.txt | sha256sum -c --quiet -); then
+       (cd "$nf_tmp" && grep " ${archive//./\\.}\$" SHA-256.txt | sha256sum -c --quiet -); then
         mkdir -p "$FONT_DIR"
-        tar -xJf "$nf_tmp/JetBrainsMono.tar.xz" -C "$FONT_DIR" --wildcards '*.ttf'
+        tar -xJf "$nf_tmp/$archive" -C "$FONT_DIR" --wildcards '*.ttf'
     else
-        echo "WARNING: JetBrainsMono Nerd Font download or checksum failed. Get it by hand from $nf_url/JetBrainsMono.tar.xz into $FONT_DIR"
+        echo "WARNING: $family download or checksum failed. Get it by hand from $nf_url/$archive into $FONT_DIR"
     fi
     rm -rf "$nf_tmp"
+}
+nerd_font "JetBrainsMono Nerd Font" JetBrainsMono
+nerd_font "BlexMono Nerd Font" IBMPlexMono
+if ! dpkg -s fonts-inter >/dev/null 2>&1; then
+    echo "Installing fonts-inter..."
+    sudo apt install -y fonts-inter || \
+        echo "WARNING: fonts-inter install failed. Run manually: sudo apt install fonts-inter"
 fi
 fc-cache -f "$FONT_DIR" >/dev/null
 
