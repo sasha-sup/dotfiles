@@ -207,6 +207,11 @@ set $ws10 "10"
 # fallback while the monitor is unplugged.
 workspace $ws1 output HDMI-1 eDP-1
 
+# With the monitor connected the panel starts on 10 instead of the lowest free
+# number. Keep this below the $ws1 line: without the monitor both lines match
+# eDP-1, i3 opens the first match, and the laptop alone should start on 1.
+workspace $ws10 output eDP-1
+
 # switch to workspace
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
