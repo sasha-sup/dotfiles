@@ -3,6 +3,17 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.0.2 — 2026-12-12
+
+_Inter for apps, IBM Plex Mono for the terminal and desktop, red Debian logo_
+
+- feat(telegram): ship a full theme with the desktop wallpaper
+- docs(readme): point Telegram setup at the theme file
+- feat(scripts): launch qUnleashed from rofi and keep it on the latest stable release
+- feat(i3): start the laptop panel on workspace 10 when docked
+- style(polybar): show the Debian logo in its brand red
+- feat(theme): use Inter for apps and IBM Plex Mono everywhere else
+
 ## v5.0.1 — 2026-12-08
 
 _Colour-coded bar icons, prompt and battery; see-through bar again_
