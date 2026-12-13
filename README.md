@@ -88,7 +88,7 @@ cd ~/Code/private/dotfiles
 ./install.sh
 ```
 
-`install.sh` symlinks configs into `~/.config/...`, scripts into `~/.local/bin/`, user services into `~/.config/systemd/user/`, fontconfig emoji fallback into `~/.config/fontconfig/conf.d/`, fonts into `~/.local/share/fonts/`, desktop entries into `~/.local/share/applications/` with icons into `~/.local/share/icons/hicolor/`, and sets up Oh My Zsh + Powerlevel10k. On a T14 Gen 4 it also copies `etc/` into `/etc` with `sudo` to set up fan control — see below.
+`install.sh` symlinks configs into `~/.config/...`, scripts into `~/.local/bin/`, user services into `~/.config/systemd/user/`, fontconfig emoji fallback into `~/.config/fontconfig/conf.d/`, fonts into `~/.local/share/fonts/`, desktop entries into `~/.local/share/applications/` with icons into `~/.local/share/icons/hicolor/`, and sets up Oh My Zsh + Powerlevel10k. Zed comes from its official installer into `~/.local/zed.app` and updates itself afterwards. On a T14 Gen 4 it also copies `etc/` into `/etc` with `sudo` to set up fan control — see below.
 
 ### Symlinks, not copies
 
@@ -286,6 +286,7 @@ dotfiles/
 ├── firefox/                 # userChrome.css + user.js, linked into the default profile
 ├── chrome-theme/            # Chrome theme; load once via chrome://extensions > Load unpacked
 ├── vscode-theme/            # "Cyberdeck" VS Code theme, linked into ~/.vscode/extensions/
+├── zed/themes/              # "Cyberdeck" Zed theme, linked into ~/.config/zed/themes/
 ├── nvim/                    # LazyVim starter, Cyberdeck colorscheme; linked to ~/.config/nvim
 ├── dunst/dunstrc            # notifications
 ├── thunderbird/             # userChrome.css + user.js, linked into the default profile

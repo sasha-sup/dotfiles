@@ -121,6 +121,9 @@ fi
 # VS Code picks up any extension folder dropped here; the theme itself is
 # selected in its own settings.json, which this repo does not manage.
 link "$DOTFILES_DIR/vscode-theme" "$HOME/.vscode/extensions/local.cyberdeck-theme-1.0.0"
+# Only the Zed theme is linked, because Zed rewrites its settings.json from the
+# UI. Select "Cyberdeck" there once.
+link "$DOTFILES_DIR/zed/themes/cyberdeck.json" "$HOME/.config/zed/themes/cyberdeck.json"
 link "$DOTFILES_DIR/dunst/dunstrc" "$HOME/.config/dunst/dunstrc"
 # flameshot rewrites its own ini, so the colours are set through its CLI
 # instead of linking the file
@@ -269,6 +272,17 @@ if ! command -v rg >/dev/null || ! command -v fdfind >/dev/null || ! command -v 
 fi
 "$DOTFILES_DIR/scripts/nvim-install.sh" || \
     echo "WARNING: Neovim install failed. Run manually: $DOTFILES_DIR/scripts/nvim-install.sh"
+
+# --- Zed ---
+# Not packaged in Debian. The official installer unpacks into ~/.local without
+# sudo, and Zed updates itself from then on, so this runs only once. The script
+# is fetched first because "curl | sh" hides a failed download.
+if [ ! -x "$HOME/.local/bin/zed" ]; then
+    echo "Installing Zed..."
+    if ! { zed_installer="$(curl -fsSL https://zed.dev/install.sh)" && sh -c "$zed_installer"; }; then
+        echo "WARNING: Zed install failed. Run manually: curl -fsSL https://zed.dev/install.sh | sh"
+    fi
+fi
 
 update-desktop-database "$APPS_DIR" >/dev/null 2>&1 || true
 gtk-update-icon-cache -f -t "$ICONS_DIR" >/dev/null 2>&1 || true
