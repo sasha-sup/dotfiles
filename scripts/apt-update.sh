@@ -68,7 +68,8 @@ update_oh_my_zsh() {
 # Packages with their own updater. A plain `npm install -g` skips what that updater does after the
 # install: `omc update` also syncs the plugin cache, the plugin registry and its hooks, so bumping
 # oh-my-claude-sisyphus here leaves the CLI and the Claude Code plugin on different versions.
-NPM_SELF_UPDATING=(oh-my-claude-sisyphus)
+# `omx update` does the same for oh-my-codex: the Codex plugin cache, agent roles and AGENTS.md.
+NPM_SELF_UPDATING=(oh-my-claude-sisyphus oh-my-codex)
 
 # `npm update -g` stays within the current major version, so install each outdated package @latest.
 update_npm_globals() {
@@ -107,11 +108,21 @@ if command -v omc >/dev/null; then
     run_step "oh-my-claudecode" omc update
 fi
 
-# oh-my-codex is unused, and its update asks interactive questions. Disabled.
-# if command -v omx >/dev/null; then
-#     log_section "Updating oh-my-codex..."
-#     run_step "oh-my-codex" omx update
-# fi
+# Run from $HOME: setup reads its saved answers from ./.omx/setup-scope.json. Without a terminal on
+# stdin it asks no questions. `omx update` exits 0 even when it fails, so check its final message.
+update_oh_my_codex() {
+    local out
+    out=$(cd "$HOME" && omx update </dev/null 2>&1) || { printf '%s\n' "$out"; return 1; }
+    printf '%s\n' "$out" | grep -F '[omx]' || true
+    grep -qE '^\[omx\] (Updated stable channel|Setup refresh completed|oh-my-codex is already up to date \(v[^)]*\)\.$)' <<<"$out" && return 0
+    printf '  to retry: cd ~ && omx update && omx doctor\n'
+    return 1
+}
+
+if command -v omx >/dev/null; then
+    log_section "Updating oh-my-codex..."
+    run_step "oh-my-codex" update_oh_my_codex
+fi
 
 if command -v uv >/dev/null; then
     log_section "Updating uv tools..."
