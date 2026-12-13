@@ -148,9 +148,6 @@ FILTERS=(
     '- /.oh-my-zsh/'
     '- /.local/share/pnpm/'
     '- /.local/share/uv/'
-    '- /.local/share/nvim/lazy/'
-    # Mason has cache-named dirs inside its packages; half a copy is useless
-    '- /.local/share/nvim/mason/'
     '- /.local/bin/ledger'
 
     # Runtime / state

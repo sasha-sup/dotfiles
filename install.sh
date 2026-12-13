@@ -50,9 +50,6 @@ link "$DOTFILES_DIR/polybar/wifi-menu.sh" "$HOME/.config/polybar/wifi-menu.sh"
 link "$DOTFILES_DIR/picom/picom.conf"     "$HOME/.config/picom/picom.conf"
 link "$DOTFILES_DIR/kitty/kitty.conf"     "$HOME/.config/kitty/kitty.conf"
 link "$DOTFILES_DIR/rofi/config.rasi"     "$HOME/.config/rofi/config.rasi"
-# The whole directory, so lazy-lock.json written by :Lazy lands in the repo and
-# pins the same plugin commits on the next machine.
-link "$DOTFILES_DIR/nvim"                 "$HOME/.config/nvim"
 link "$DOTFILES_DIR/fontconfig/conf.d/01-prefer-color-emoji.conf" \
      "$HOME/.config/fontconfig/conf.d/01-prefer-color-emoji.conf"
 link "$DOTFILES_DIR/fontconfig/conf.d/50-default-families.conf" \
@@ -263,15 +260,13 @@ if [ ! -x "$HOME/.local/opt/qunleashed/qunleashed" ]; then
         echo "WARNING: qUnleashed install failed. Run manually: $DOTFILES_DIR/scripts/qunleashed.sh --update"
 fi
 
-# --- Neovim (LazyVim) ---
-# The pickers search with rg and fd, and nvim-treesitter compiles parsers with
-# the C compiler. Debian names the fd binary fdfind; the pickers look for both.
+# --- Command-line tools ---
+# Debian names the fd binary fdfind, and cc stands in for build-essential.
 if ! command -v rg >/dev/null || ! command -v fdfind >/dev/null || ! command -v cc >/dev/null; then
+    echo "Installing ripgrep, fd-find and build-essential..."
     sudo apt install -y ripgrep fd-find build-essential || \
-        echo "WARNING: LazyVim dependencies failed to install. Run manually: sudo apt install ripgrep fd-find build-essential"
+        echo "WARNING: tools failed to install. Run manually: sudo apt install ripgrep fd-find build-essential"
 fi
-"$DOTFILES_DIR/scripts/nvim-install.sh" || \
-    echo "WARNING: Neovim install failed. Run manually: $DOTFILES_DIR/scripts/nvim-install.sh"
 
 # --- Zed ---
 # Not packaged in Debian. The official installer unpacks into ~/.local without
