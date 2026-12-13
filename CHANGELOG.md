@@ -3,6 +3,12 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.1.1 — 2026-12-13
+
+_The theme is now called Dotfiles Dark in every app_
+
+- refactor(theme): rename Cyberdeck to Dotfiles Dark
+
 ## v5.1.0 — 2026-12-13
 
 _Zed with the Cyberdeck theme replaces VS Code and LazyVim_
