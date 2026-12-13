@@ -3,6 +3,15 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.1.0 — 2026-12-13
+
+_Zed with the Cyberdeck theme replaces VS Code and LazyVim_
+
+- fix(scripts): update oh-my-codex through omx update again
+- feat(zed): install Zed with the Cyberdeck theme
+- chore(nvim): drop LazyVim and Neovim
+- chore(vscode): drop the VS Code theme and backup rules
+
 ## v5.0.2 — 2026-12-12
 
 _Inter for apps, IBM Plex Mono for the terminal and desktop, red Debian logo_
