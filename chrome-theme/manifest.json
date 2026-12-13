@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Cyberdeck",
+  "name": "Dotfiles Dark",
   "version": "1.0",
   "description": "ThinkPad greys and TrackPoint red, matching polybar, rofi, i3 and kitty",
   "theme": {

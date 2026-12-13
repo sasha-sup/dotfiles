@@ -1,15 +1,15 @@
 #!/bin/bash
-# Pack cyberdeck.tdesktop-palette and the blurred desktop wallpaper into
-# cyberdeck.tdesktop-theme. A bare palette cannot carry a chat background,
+# Pack dotfiles-dark.tdesktop-palette and the blurred desktop wallpaper into
+# dotfiles-dark.tdesktop-theme. A bare palette cannot carry a chat background,
 # so without this Telegram keeps its stock wallpaper behind the bubbles.
 # Rerun after editing the palette or swapping the wallpaper.
 set -e
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-PALETTE="$HERE/cyberdeck.tdesktop-palette"
+PALETTE="$HERE/dotfiles-dark.tdesktop-palette"
 # The same blurred image kitty draws behind its text, so a chat looks like a terminal
 WALLPAPER="${1:-$HERE/../wallpapers/thinkpad-t14-gen4-blur.png}"
-OUT="$HERE/cyberdeck.tdesktop-theme"
+OUT="$HERE/dotfiles-dark.tdesktop-theme"
 
 [ -f "$WALLPAPER" ] || { echo "No wallpaper at $WALLPAPER: pass a PNG path as the first argument" >&2; exit 1; }
 case "$WALLPAPER" in

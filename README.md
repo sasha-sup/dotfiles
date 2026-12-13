@@ -101,7 +101,7 @@ Every tracked file is symlinked into place, so the live config and the repo are 
 Firefox and Thunderbird get their theme only in a profile that already exists, so on a fresh system
 open each once, close it, and rerun `./install.sh`. Two apps cannot be themed from a file on disk:
 load `chrome-theme/` in Chrome via `chrome://extensions` → Developer mode → Load unpacked, and open
-`telegram/cyberdeck.tdesktop-theme` from any Telegram chat and press Apply (it is the palette plus the
+`telegram/dotfiles-dark.tdesktop-theme` from any Telegram chat and press Apply (it is the palette plus the
 blurred wallpaper; rerun `telegram/build-theme.sh` after editing the palette). Log out and back in
 once so `~/.xprofile` sets the Qt theme for Dolphin.
 
@@ -284,7 +284,7 @@ dotfiles/
 ├── gtk/                     # GTK3/GTK4 colour overrides (Nautilus and other GTK apps)
 ├── firefox/                 # userChrome.css + user.js, linked into the default profile
 ├── chrome-theme/            # Chrome theme; load once via chrome://extensions > Load unpacked
-├── zed/themes/              # "Cyberdeck" Zed theme, linked into ~/.config/zed/themes/
+├── zed/themes/              # "Dotfiles Dark" Zed theme, linked into ~/.config/zed/themes/
 ├── dunst/dunstrc            # notifications
 ├── thunderbird/             # userChrome.css + user.js, linked into the default profile
 ├── telegram/                # palette + wallpaper theme; send to Saved Messages, open it, Apply

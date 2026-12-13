@@ -86,7 +86,7 @@ fi
 link "$DOTFILES_DIR/x11/xprofile"         "$HOME/.xprofile"
 link "$DOTFILES_DIR/xdg-desktop-portal/i3-portals.conf" \
      "$HOME/.config/xdg-desktop-portal/i3-portals.conf"
-link "$DOTFILES_DIR/kde/Cyberdeck.colors" "$HOME/.local/share/color-schemes/Cyberdeck.colors"
+link "$DOTFILES_DIR/kde/DotfilesDark.colors" "$HOME/.local/share/color-schemes/DotfilesDark.colors"
 # The Qt theme reads the colours from kdeglobals itself, not from the scheme
 # file, so every key is copied in, the way Plasma applies a scheme. kdeglobals
 # is not linked: KDE apps rewrite it with their own state.
@@ -109,15 +109,15 @@ if command -v kwriteconfig6 >/dev/null 2>&1; then
                     kwriteconfig6 --file kdeglobals --group "$group" --key "$key" "${line#*=}"
                 fi ;;
         esac
-    done < "$DOTFILES_DIR/kde/Cyberdeck.colors"
-    kwriteconfig6 --file kdeglobals --group UI --key ColorScheme Cyberdeck
+    done < "$DOTFILES_DIR/kde/DotfilesDark.colors"
+    kwriteconfig6 --file kdeglobals --group UI --key ColorScheme DotfilesDark
 fi
 # Firefox reads userChrome.css only from the profile it starts with, and
 # installs.ini names that profile, so it is looked up rather than hardcoded.
 # Chrome has no such file: load chrome-theme/ once via chrome://extensions.
 # Only the Zed theme is linked, because Zed rewrites its settings.json from the
-# UI. Select "Cyberdeck" there once.
-link "$DOTFILES_DIR/zed/themes/cyberdeck.json" "$HOME/.config/zed/themes/cyberdeck.json"
+# UI. Select "Dotfiles Dark" there once.
+link "$DOTFILES_DIR/zed/themes/dotfiles-dark.json" "$HOME/.config/zed/themes/dotfiles-dark.json"
 link "$DOTFILES_DIR/dunst/dunstrc" "$HOME/.config/dunst/dunstrc"
 # flameshot rewrites its own ini, so the colours are set through its CLI
 # instead of linking the file
@@ -129,7 +129,7 @@ if [ -n "$tb_profile" ]; then
     link "$DOTFILES_DIR/thunderbird/userChrome.css" "$HOME/.thunderbird/$tb_profile/chrome/userChrome.css"
     link "$DOTFILES_DIR/thunderbird/user.js"        "$HOME/.thunderbird/$tb_profile/user.js"
 fi
-# Telegram has no config file for this: apply telegram/cyberdeck.tdesktop-theme
+# Telegram has no config file for this: apply telegram/dotfiles-dark.tdesktop-theme
 # (palette + wallpaper, rebuilt by telegram/build-theme.sh) once by opening it from any chat.
 ff_profile=$(awk -F= '/^Default=/{print $2; exit}' "$HOME/.mozilla/firefox/installs.ini" 2>/dev/null || true)
 if [ -n "$ff_profile" ]; then

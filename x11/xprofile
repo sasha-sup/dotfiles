@@ -2,5 +2,5 @@
 # inherits it. Linked to ~/.xprofile by install.sh.
 
 # Qt apps (Dolphin) take their palette from the KDE colour scheme in
-# kde/Cyberdeck.colors only through the plasma-integration theme plugin.
+# kde/DotfilesDark.colors only through the plasma-integration theme plugin.
 export QT_QPA_PLATFORMTHEME=kde

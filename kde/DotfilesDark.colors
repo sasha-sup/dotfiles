@@ -127,8 +127,8 @@ ForegroundPositive=127,160,122
 ForegroundVisited=154,154,154
 
 [General]
-ColorScheme=Cyberdeck
-Name=Cyberdeck
+ColorScheme=DotfilesDark
+Name=Dotfiles Dark
 shadeSortColumn=false
 
 [WM]
