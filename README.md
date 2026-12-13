@@ -284,7 +284,6 @@ dotfiles/
 ├── gtk/                     # GTK3/GTK4 colour overrides (Nautilus and other GTK apps)
 ├── firefox/                 # userChrome.css + user.js, linked into the default profile
 ├── chrome-theme/            # Chrome theme; load once via chrome://extensions > Load unpacked
-├── vscode-theme/            # "Cyberdeck" VS Code theme, linked into ~/.vscode/extensions/
 ├── zed/themes/              # "Cyberdeck" Zed theme, linked into ~/.config/zed/themes/
 ├── dunst/dunstrc            # notifications
 ├── thunderbird/             # userChrome.css + user.js, linked into the default profile

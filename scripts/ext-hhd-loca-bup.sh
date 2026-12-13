@@ -106,18 +106,11 @@ FILTERS=(
     '+ /.docker/config.json'
     '- /.docker/**'
 
-    # Editors and Freelens: settings and kubeconfigs, not runtime state
-    '+ /.config/Code/'
-    '+ /.config/Code/User/'
-    '+ /.config/Code/User/*.json'
-    '+ /.config/Code/User/snippets/***'
-    '- /.config/Code/**'
+    # Freelens: settings and kubeconfigs, not runtime state
     '+ /.config/Freelens/'
     '+ /.config/Freelens/kubeconfigs/***'
     '+ /.config/Freelens/*.json'
     '- /.config/Freelens/**'
-    '- /.vscode/'
-    '- /.vscode-shared/'
     '- /.idea/'
 
     # Caches. Only under .config and .local/share is every *cache* dir junk

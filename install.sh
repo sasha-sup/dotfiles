@@ -115,9 +115,6 @@ fi
 # Firefox reads userChrome.css only from the profile it starts with, and
 # installs.ini names that profile, so it is looked up rather than hardcoded.
 # Chrome has no such file: load chrome-theme/ once via chrome://extensions.
-# VS Code picks up any extension folder dropped here; the theme itself is
-# selected in its own settings.json, which this repo does not manage.
-link "$DOTFILES_DIR/vscode-theme" "$HOME/.vscode/extensions/local.cyberdeck-theme-1.0.0"
 # Only the Zed theme is linked, because Zed rewrites its settings.json from the
 # UI. Select "Cyberdeck" there once.
 link "$DOTFILES_DIR/zed/themes/cyberdeck.json" "$HOME/.config/zed/themes/cyberdeck.json"
