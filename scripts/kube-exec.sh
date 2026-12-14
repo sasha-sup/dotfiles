@@ -36,4 +36,5 @@ fi
 
 echo "Executing into pod: $POD_NAME (namespace: $NAMESPACE)"
 
-kubectl exec -it -n "$NAMESPACE" "$POD_NAME" -- sh -c "clear; (bash || ash || sh)"
+kubectl exec -it -n "$NAMESPACE" "$POD_NAME" -- \
+    sh -c 'clear; for s in bash ash sh; do command -v $s >/dev/null && exec $s; done'

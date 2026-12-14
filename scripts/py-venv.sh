@@ -12,16 +12,13 @@ if [ ! -d "$project_dir" ]; then
     exit 1
 fi
 
-
+cd "$project_dir" || exit 1
 venv_name=$(basename "$(pwd)")
-echo "$venv_name"
-cd "$project_dir"
-python3 -m venv "./$venv_name-venv"
-source "./$venv_name-venv/bin/activate"
+python3 -m venv "./$venv_name-venv" || exit 1
 
 echo "
 # Activate venv:
-# source ./$venv_name-venv/bin/activate
+# source $(pwd)/$venv_name-venv/bin/activate
 #
 # Install any required packages
 # Example: pip install package_name

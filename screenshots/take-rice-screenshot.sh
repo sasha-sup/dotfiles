@@ -59,9 +59,10 @@ sleep 2
 capture "$SCREENSHOT_DIR/busy.png"
 echo "  -> busy.png saved"
 
-# Cleanup — close opened windows
-i3-msg '[title="fastfetch"] kill'
-i3-msg '[title="htop"] kill'
-i3-msg '[title="cmatrix"] kill'
+# Cleanup — close opened windows. Titles are regexes: unanchored they also
+# matched a browser tab that mentions htop.
+i3-msg '[class="kitty" title="^fastfetch$"] kill'
+i3-msg '[class="kitty" title="^htop$"] kill'
+i3-msg '[class="kitty" title="^cmatrix$"] kill'
 
 echo "Done! Screenshots in $SCREENSHOT_DIR/"

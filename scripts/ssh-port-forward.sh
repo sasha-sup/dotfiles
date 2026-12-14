@@ -19,4 +19,5 @@ if ! [[ $PORT =~ ^[0-9]+$ ]] || [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
     exit 1
 fi
 
-ssh -f -N -L $PORT:localhost:$PORT $USER@$IP
+# Without ExitOnForwardFailure ssh reports success even when the local port is taken.
+ssh -f -N -o ExitOnForwardFailure=yes -L "$PORT:localhost:$PORT" "$USER@$IP"

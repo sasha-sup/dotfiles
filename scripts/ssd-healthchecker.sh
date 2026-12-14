@@ -47,7 +47,8 @@ log() {
 
 send_telegram_message() {
     local message="$1"
-    curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+    # -f: an HTTP error stops the script before the state is saved, so the alert repeats tomorrow
+    curl -fsS -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
         -d "chat_id=$CHAT_ID" \
         -d "text=$message"
 }
@@ -66,18 +67,15 @@ fail_if_empty "CRIT_WARN" "$CRIT_WARN"
 fail_if_empty "POH" "$POH"
 
 # Load previous state (if any)
-declare -A PREV=()
 if [[ -s "$STATE_FILE" ]]; then
   # shellcheck disable=SC1090
   source "$STATE_FILE"
   # PREV_* variables become available
 fi
 
-prev_or_zero() { eval "echo \${$1:-0}"; }
-PREV_ERR_COUNT="$(prev_or_zero PREV_ERR_COUNT)"
-PREV_PERCENT_USED="$(prev_or_zero PREV_PERCENT_USED)"
-PREV_MEDIA_ERR="$(prev_or_zero PREV_MEDIA_ERR)"
-PREV_POH="$(prev_or_zero PREV_POH)"
+PREV_ERR_COUNT="${PREV_ERR_COUNT:-0}"
+PREV_PERCENT_USED="${PREV_PERCENT_USED:-0}"
+PREV_MEDIA_ERR="${PREV_MEDIA_ERR:-0}"
 PREV_CRIT_WARN="${PREV_CRIT_WARN:-0x00}"
 PREV_HEALTH="${PREV_HEALTH:-""}"
 
@@ -131,7 +129,6 @@ cat > "$STATE_FILE" <<EOF
 PREV_ERR_COUNT="$ERR_COUNT"
 PREV_PERCENT_USED="$PERCENT_USED"
 PREV_MEDIA_ERR="$MEDIA_ERR"
-PREV_POH="$POH"
 PREV_CRIT_WARN="$CRIT_WARN"
 PREV_HEALTH="$HEALTH_LINE"
 EOF
