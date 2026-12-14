@@ -65,14 +65,16 @@ esac
 ssid=$(printf "%s" "$chosen" | sed -E 's/^●//; s/^ +//; s/  \[[^]]*\] [0-9]+%$//')
 [[ -z "$ssid" ]] && exit 0
 
-# If a saved connection with this name exists, bring it up. On failure the saved secret is
-# likely stale, so delete the profile and fall through to a fresh password prompt.
+# If a saved connection with this name exists, bring it up. On failure the saved secret may be
+# stale, so ask for the password again. The profile is deleted only once there is a new password:
+# a weak signal fails the same way, and the old secret may still be good.
+stale=""
 if nmcli -t -f NAME connection show 2>/dev/null | grep -Fxq "$ssid"; then
     if nmcli connection up id "$ssid" >/dev/null 2>&1; then
         notify "Connected" "$ssid"
         exit 0
     fi
-    nmcli connection delete id "$ssid" >/dev/null 2>&1
+    stale=1
 fi
 
 security=$(printf "%s" "$chosen" | sed -nE 's/.*\[([^]]*)\].*/\1/p')
@@ -80,12 +82,14 @@ if [[ -n "$security" && "$security" != "open" && "$security" != "--" ]]; then
     password=$(printf "" | rofi -dmenu -password -p "Password for $ssid" \
         -theme-str 'window { width: 30%; }')
     [[ -z "$password" ]] && exit 0
+    [[ -n "$stale" ]] && nmcli connection delete id "$ssid" >/dev/null 2>&1
     if nmcli device wifi connect "$ssid" password "$password" >/dev/null 2>&1; then
         notify "Connected" "$ssid"
     else
         notify "Connection failed" "$ssid"
     fi
 else
+    [[ -n "$stale" ]] && nmcli connection delete id "$ssid" >/dev/null 2>&1
     if nmcli device wifi connect "$ssid" >/dev/null 2>&1; then
         notify "Connected" "$ssid"
     else

@@ -15,8 +15,8 @@ echo "Available Wi-Fi Networks:"
 nmcli dev wifi list
 
 # Prompt for SSID and password
-read -p "Enter SSID: " SSID
-read -sp "Enter password: " password
+read -rp "Enter SSID: " SSID
+read -rsp "Enter password: " password
 echo  
 clear
 # Connect to the specified network
