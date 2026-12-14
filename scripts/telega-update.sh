@@ -8,11 +8,14 @@ trap 'rm -rf "$TMP"' EXIT
 step() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m==>\033[0m %s\n' "$*" >&2; exit 1; }
 
-# telegram.org/dl/desktop/linux lags GitHub releases by days, so ask GitHub directly
-URL=$(curl -fsSL https://api.github.com/repos/telegramdesktop/tdesktop/releases/latest \
-    | grep -o 'https://[^"]*/td-setup-linux-x64-[^"]*\.tar\.xz' | head -n1) || true
+# telegram.org/dl/desktop/linux lags GitHub releases by days, so ask GitHub directly.
+# Not releases/latest: a release can be published with no files (v7.5.3), so take the
+# newest stable one that has the Linux archive.
+URL=$(curl -fsSL "https://api.github.com/repos/telegramdesktop/tdesktop/releases?per_page=30" \
+    | jq -r 'first(.[] | select(.prerelease | not) | .assets[].browser_download_url
+        | select(test("/td-setup-linux-x64-[^/]*\\.tar\\.xz$")))') || true
 if [ -z "$URL" ]; then
-    fail "Could not find linux tarball in latest GitHub release; check https://github.com/telegramdesktop/tdesktop/releases"
+    fail "Could not find a linux tarball in recent GitHub releases; check the network and https://github.com/telegramdesktop/tdesktop/releases"
 fi
 
 VERSION=$(basename "$URL" .tar.xz); VERSION=${VERSION##*-}
