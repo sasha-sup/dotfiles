@@ -3,6 +3,12 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.1.3 — 2026-12-14
+
+_Telegram updater skips releases published without files_
+
+- fix(scripts): skip Telegram releases without files
+
 ## v5.1.2 — 2026-12-14
 
 _Fixes from a full audit: lock fallback, backup pushes, battery alerts; weather and i3status removed_
