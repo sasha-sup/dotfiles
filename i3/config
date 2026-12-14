@@ -57,9 +57,6 @@ exec_always --no-startup-id "setxkbmap -layout us,ru -option -option grp:win_spa
 exec_always /bin/bash $HOME/.local/bin/fan-speed.sh
 exec_always /bin/bash $HOME/.local/bin/bat-lifetime.sh
 exec_always /bin/bash $HOME/.local/bin/bat-low-alert.sh
-exec_always /bin/bash $HOME/.local/bin/bat-low-alert-keyboard.sh
-exec_always /bin/bash $HOME/.local/bin/bat-low-alert-mouse.sh
-exec_always /bin/bash $HOME/.local/bin/get-my-weather.sh
 exec_always /bin/bash $HOME/.local/bin/hdmi-output.sh
 exec_always --no-startup-id xset s off
 exec_always --no-startup-id xset s noblank
@@ -275,21 +272,3 @@ exec_always --no-startup-id picom --config $HOME/.config/picom/picom.conf
 
 # Polybar (вместо i3bar)
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
-
-# # i3bar + i3status (закомментировано, откат: раскомментировать и убрать строку выше)
-# bar {
-#     position top
-#     status_command i3status
-#     font pango:BlexMono Nerd Font 10
-#     separator_symbol "│"
-#     strip_workspace_numbers yes
-#     colors {
-#         background #1a1a2e
-#         statusline #e0e0e0
-#         separator  #444444
-#         focused_workspace  #0088CC #0088CC #ffffff
-#         active_workspace   #333333 #222222 #888888
-#         inactive_workspace #1a1a2e #1a1a2e #666666
-#         urgent_workspace   #FF0000 #FF0000 #ffffff
-#     }
-# }
