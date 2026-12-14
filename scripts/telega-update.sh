@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT_DIR=/tmp
 BIN_PATH=/usr/local/bin
-FILE_NAME=telegram.tar.xz
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
 
 step() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 fail() { printf '\033[1;31m==>\033[0m %s\n' "$*" >&2; exit 1; }
@@ -18,16 +18,14 @@ fi
 VERSION=$(basename "$URL" .tar.xz); VERSION=${VERSION##*-}
 
 step "Downloading Telegram Desktop $VERSION"
-if curl -fL -# "$URL" -o "$OUT_DIR/$FILE_NAME"; then
-    # exact process name: a substring match also hits browser tabs with "telegram" in the URL
-    pkill -x Telegram || true
-    step "Installing to $BIN_PATH"
-    sudo rm -r $BIN_PATH/Telegram
-    sudo rm -r $BIN_PATH/Updater
-    sudo tar -xf $OUT_DIR/$FILE_NAME -C $BIN_PATH --strip-components=1
-    step "Starting Telegram on workspace 9"
-    i3-msg -q 'workspace 9; exec Telegram'
-    rm $OUT_DIR/$FILE_NAME
-else
-    fail "Download failed: $URL"
-fi
+curl -fL -# "$URL" -o "$TMP/telegram.tar.xz" || fail "Download failed: $URL"
+# Unpack before touching the installed copy: a broken archive must not leave no Telegram at all
+tar -xJf "$TMP/telegram.tar.xz" -C "$TMP" || fail "Broken archive, nothing installed: $URL"
+
+# exact process name: a substring match also hits browser tabs with "telegram" in the URL
+pkill -x Telegram || true
+step "Installing to $BIN_PATH"
+# -a keeps the files owned by the user, so Telegram's own updater can rewrite them
+sudo cp -a --remove-destination "$TMP"/Telegram/* "$BIN_PATH/"
+step "Starting Telegram on workspace 9"
+i3-msg -q 'workspace 9; exec Telegram'
