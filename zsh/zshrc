@@ -168,3 +168,6 @@ fi
 # ~/.zshrc.local is never committed: host names, internal IPs, per-machine
 # aliases and any other personal data belong there, not in this file.
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# Codex: load ponytail rules only into subagents that write code (Claude Code has the same value in settings.json)
+export PONYTAIL_SUBAGENT_MATCHER='executor|debugger|designer|test-engineer|simplifier|builder'
