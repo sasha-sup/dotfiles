@@ -1,11 +1,6 @@
 #!/bin/bash
-# Kill previous instances only. A real instance has the script path as argv[1],
-# so callers that merely mention the name in their command line are left alone.
-for pid in $(pgrep -f 'bat-lifetime\.sh'); do
-    [[ "$pid" == "$$" ]] && continue
-    argv1=$(tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | sed -n '2p')
-    [[ "$argv1" == *bat-lifetime.sh ]] && kill "$pid" 2>/dev/null
-done
+# i3 runs this on every restart: replace the old copy, but not an editor that has the file open.
+for pid in $(pgrep -f '^(/bin/)?bash [^ ]*bat-lifetime\.sh$'); do [ "$pid" = $$ ] || kill "$pid"; done
 
 bat_output_file=/tmp/bat_status
 
@@ -13,7 +8,6 @@ get_battery_info() {
     upower_output=$(upower -i /org/freedesktop/UPower/devices/DisplayDevice)
     percentage=$(echo "$upower_output" | grep -E 'percentage' | awk '{gsub(/[^0-9.]/, "", $2); print int($2)}')
     state=$(echo "$upower_output" | grep -E 'state' | awk '{print $2}')
-    time_to_full=$(echo "$upower_output" | grep -E 'time to full' | sed 's/,/./' | awk '{print $4" "$5}')
     time_to_empty=$(echo "$upower_output" | grep -E 'time to empty' | sed 's/,/./' | awk '{print $4" "$5}')
 }
 
