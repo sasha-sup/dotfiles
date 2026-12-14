@@ -3,6 +3,23 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.1.2 — 2026-12-14
+
+_Fixes from a full audit: lock fallback, backup pushes, battery alerts; weather and i3status removed_
+
+- fix(lock): fall back when i3lock-color cannot start
+- fix(scripts): report failed backups and push from cron
+- fix(scripts): find keyboard and mouse batteries by device
+- chore(i3): drop i3status and the weather poller
+- fix(scripts): keep Telegram when an update fails
+- fix(wifi): keep saved networks and literal passwords
+- fix(scripts): repair small helper bugs
+- fix(install): stop when the Oh My Zsh download fails
+- refactor(kitty): use ~ in the wallpaper path
+- refactor(zsh): move private aliases to zshrc.local
+- feat(zsh): set the ponytail role matcher
+- docs(readme): match the scripts and drop personal data
+
 ## v5.1.1 — 2026-12-13
 
 _The theme is now called Dotfiles Dark in every app_
