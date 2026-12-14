@@ -31,8 +31,10 @@ image="$HOME/Pictures/wallpapers/thinkpad-t14-gen4.png"
 # half of "plain but locked" and only shows up when the build is broken.
 #
 # No --ignore-empty-password here either, for the fingerprint reason below.
-if ! command -v i3lock-color >/dev/null 2>&1; then
-    echo "i3lock-color not found, falling back to i3lock" >&2
+#
+# Run it rather than look it up: a binary with a missing library is still found.
+if ! i3lock-color --version >/dev/null 2>&1; then
+    echo "i3lock-color does not start, falling back to i3lock" >&2
     exec i3lock --nofork --image "$image" --tiling
 fi
 
