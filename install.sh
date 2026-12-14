@@ -384,9 +384,13 @@ fi
 
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
     echo "Installing Oh My Zsh..."
-    RUNZSH=no KEEP_ZSHRC=yes sh -c \
-        "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" \
-        "" --unattended
+    # Fetched first and fatal: going on after a failed download lets the clones
+    # below create ~/.oh-my-zsh, and no rerun would ever install it again.
+    omz_installer="$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" || {
+        echo "ERROR: Oh My Zsh download failed. Check the network and rerun ./install.sh" >&2
+        exit 1
+    }
+    RUNZSH=no KEEP_ZSHRC=yes sh -c "$omz_installer" "" --unattended
 fi
 
 ZSH_CUSTOM="$HOME/.oh-my-zsh/custom"
