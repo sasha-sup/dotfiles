@@ -9,7 +9,7 @@ i3wm rice on Debian Trixie (ThinkPad T14)
 
 - **WM:** i3
 - **Bar:** Polybar
-- **Compositor:** Picom (shadows, fading, square corners, no blur)
+- **Compositor:** Picom (shadows, square corners, no blur)
 - **Terminal:** Kitty
 - **Launcher:** Rofi
 - **Shell:** Zsh + Oh My Zsh + Powerlevel10k + fzf
@@ -32,7 +32,6 @@ i3wm rice on Debian Trixie (ThinkPad T14)
 | Memory | RAM usage % |
 | Battery | Charge %, state icon, time remaining |
 | Volume | PulseAudio, click opens pavucontrol |
-| Weather | wttr.in, city + temp + wind |
 
 ## Scripts
 
@@ -41,14 +40,10 @@ Distributed into `~/.local/bin/` by `install.sh`. Referenced from i3 and zshrc b
 | Script | Description |
 |--------|-------------|
 | `bat-lifetime.sh` | Battery status with dynamic Nerd Font icons |
-| `bat-low-alert.sh` | Low battery notification |
-| `bat-low-alert-keyboard.sh` | Bluetooth keyboard battery alert |
-| `bat-low-alert-mouse.sh` | Bluetooth mouse battery alert |
+| `bat-low-alert.sh` | Low battery notification: laptop, Bluetooth keyboard and mouse |
 | `fan-speed.sh` | ThinkPad fan RPM monitor |
-| `get-my-weather.sh` | Weather via wttr.in |
 | `hdmi-output.sh` | HDMI display auto-config + workspace migration |
 | `connect-to-wifi.sh` | Interactive CLI wifi connect (alternative to polybar picker) |
-| `vpn.sh` | Launch VPN client |
 | `mount-external-hdd.sh` | Toggle LUKS-encrypted external drive (UUID from env) |
 | `start-vms.sh` | Toggle libvirt VMs on one tabbed i3 workspace (names/workspace from env) |
 | `apt-update.sh` | System update (`update` alias): apt, oh-my-zsh, npm globals, Claude Code, uv, rustup; reports firmware and pending reboot |
@@ -73,7 +68,7 @@ Plus `polybar/wifi-menu.sh` — rofi-based wifi picker launched from the polybar
 
 ```bash
 sudo apt install git curl zsh i3 polybar picom kitty rofi feh flameshot dunst \
-    xss-lock i3lock autorandr blueman network-manager brightnessctl \
+    xss-lock i3lock autorandr blueman network-manager brightnessctl jq upower \
     pulseaudio-utils fonts-noto-color-emoji fonts-inter fzf
 ```
 
@@ -131,7 +126,7 @@ The middle row is a revision that let the fan stop entirely. It is in the table 
 
 The fan also has to stop during suspend, and thinkfan does not do that on its own. This machine only offers `s2idle`, where the EC stays powered and keeps the last manual level, so the fan ran at level 1 through the whole suspend, in a backpack too. `thinkfan-suspend-fan-off.service` runs before `sleep.target`: it freezes thinkfan, writes `level 0` and then `level auto`. `auto` alone is not reliable: in one of two runs the latching EC curve held ~2370 RPM for two minutes at 33 C, while `level 0` first left the fan at 0 RPM in three of three. From the stopped state the EC still restarts the fan when it heats up (measured: at 62 C under full load), so a laptop that fails to sleep in a bag is still cooled. After resume the unit continues thinkfan and sends it `USR2`, which is what makes it take the fan back.
 
-Three things about this setup are easy to get wrong and all of them fail quietly:
+Two things about this setup are easy to get wrong and both fail quietly:
 
 - **`-b-5` in `etc/default/thinkfan` is load-bearing.** The package sensor spikes +9 to +11 C in a single second on background turbo, and thinkfan's default positive bias amplifies those into fan commands — 16 level changes in five idle minutes, including jumps to level 5 and 7 while the CPU was really at 58-62 C. With the negative bias, zero. Do not drop it while tuning thresholds. Note the attached syntax, `-b-5`: `getopt` rejects the spaced form.
 - **`tpacpi` sensor indices are 0-based, `hwmon` indices are 1-based.** A wrong `tpacpi` index reads `-128`, which is below every limit, so the sensor never votes and nothing complains.
@@ -235,7 +230,7 @@ Edit `scripts/back-me-up.sh`:
   ```bash
   ["/path/to/thing"]="thing_name"
   ```
-- **GPG-encrypted** (rotated 14 days, to `aleksandrsuprun862@gmail.com`) → add an `encrypt_dir` call:
+- **GPG-encrypted** (rotated 3 days, to `GPG_RECIPIENT` from the env file) → add an `encrypt_dir` call:
   ```bash
   encrypt_dir "$HOME/path/to/secret" "short_name"
   ```
