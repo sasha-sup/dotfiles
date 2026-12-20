@@ -3,6 +3,12 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v5.1.5 — 2026-12-20
+
+_hardened Telegram and qUnleashed update steps_
+
+- fix(scripts): harden the Telegram and qUnleashed update steps
+
 ## v5.1.4 — 2026-12-20
 
 _update alias also refreshes Telegram and qUnleashed; qUnleashed 0.19 package format_
