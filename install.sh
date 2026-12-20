@@ -253,6 +253,9 @@ fi
 # qunleashed.sh also updates on every launch; this only makes the first start fast.
 if [ ! -x "$HOME/.local/opt/qunleashed/qunleashed" ]; then
     echo "Installing qUnleashed..."
+    # The release is a .pkg.tar.zst; tar needs zstd to unpack it.
+    command -v zstd >/dev/null || sudo apt install -y zstd || \
+        echo "WARNING: zstd install failed. Run manually: sudo apt install zstd"
     "$DOTFILES_DIR/scripts/qunleashed.sh" --update || \
         echo "WARNING: qUnleashed install failed. Run manually: $DOTFILES_DIR/scripts/qunleashed.sh --update"
 fi

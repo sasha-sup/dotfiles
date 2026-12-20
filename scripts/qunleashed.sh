@@ -7,14 +7,15 @@ set -euo pipefail
 #   qunleashed.sh            update if a new stable release exists, then launch
 #   qunleashed.sh --update   update only; fails loudly (for install.sh / terminal)
 #
-# Upstream ships a self-extracting bash script that unpacks ~45 MB into /tmp on
-# every start. We unpack it once into $APP_DIR instead and record the version.
+# Uses the Arch package (.pkg.tar.zst): a plain zstd tarball, so the app unpacks
+# into $APP_DIR without sudo and without running anything from the download.
+# (Up to 0.18.x upstream shipped a self-extracting script; 0.19.0 dropped it.)
 # "latest" in the GitHub API skips prereleases, so dev builds never land here.
 
 REPO=DarkFlippers/qUnleashed
 APP_DIR="$HOME/.local/opt/qunleashed"
 VERSION_FILE="$APP_DIR/VERSION"
-MARKER=__QUNLEASHED_PAYLOAD_BELOW__
+PKG_PREFIX=opt/qunleashed
 
 MODE=launch
 UPDATE_TMP=""
@@ -33,7 +34,7 @@ notify() {
 
 # Every step checks its own status: set -e is off when update runs inside "if".
 update() {
-    local api tag name url digest current tmp line
+    local api tag name url digest current tmp
     api=$(curl -fsSL --connect-timeout 5 --max-time 15 "https://api.github.com/repos/$REPO/releases/latest") || {
         err "GitHub API request failed. Check network, or rate limit: curl -sI https://api.github.com/rate_limit"
         return 1
@@ -43,12 +44,12 @@ update() {
 import json, re, sys
 r = json.load(sys.stdin)
 for a in r.get("assets", []):
-    if re.fullmatch(r"qunleashed_[^_]+_linux_x64", a["name"]):
+    if re.fullmatch(r"qunleashed_[^_]+_linux_x64\.pkg\.tar\.zst", a["name"]):
         print(r["tag_name"], a["name"], a["browser_download_url"], (a.get("digest") or "").removeprefix("sha256:"))
         break
 ') || true
     if [ -z "${url:-}" ] || [ -z "${digest:-}" ]; then
-        err "no qunleashed_<ver>_linux_x64 asset with sha256 digest in latest release. See https://github.com/$REPO/releases"
+        err "no qunleashed_<ver>_linux_x64.pkg.tar.zst asset with sha256 digest in latest release. See https://github.com/$REPO/releases"
         return 1
     fi
 
@@ -80,10 +81,10 @@ for a in r.get("assets", []):
         return 1
     fi
 
-    line=$(awk -v m="$MARKER" '$0 == m { print NR + 1; exit }' "$tmp/$name")
-    [ -n "$line" ] || { err "payload marker $MARKER not found; upstream format changed. Install by hand from https://github.com/$REPO/releases"; return 1; }
     mkdir -p "$tmp/app" || return 1
-    tail -n +"$line" "$tmp/$name" | tar -xz -C "$tmp/app" || { err "payload extract failed; nothing installed."; return 1; }
+    # --no-same-owner: the package files are root-owned; keep them ours.
+    tar --zstd -xf "$tmp/$name" -C "$tmp/app" --no-same-owner --strip-components=2 "$PKG_PREFIX" \
+        || { err "extract of $PKG_PREFIX from $name failed (needs zstd: sudo apt install zstd); nothing installed."; return 1; }
     [ -f "$tmp/app/qunleashed" ] || { err "payload has no qunleashed binary; nothing installed."; return 1; }
     chmod +x "$tmp/app/qunleashed" || return 1
     printf '%s\n' "$tag" > "$tmp/app/VERSION" || return 1
