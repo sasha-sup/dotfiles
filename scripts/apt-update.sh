@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Update the system: apt packages, oh-my-zsh, global npm packages, Claude Code, oh-my-claudecode,
-# oh-my-codex, uv tools and the Rust toolchain. Report pending firmware and whether a reboot is needed.
+# oh-my-codex, uv tools, the Rust toolchain, Telegram Desktop and qUnleashed. Report pending
+# firmware and whether a reboot is needed.
 set -euo pipefail
 
 if [[ -t 1 ]]; then
@@ -132,6 +133,17 @@ fi
 if command -v rustup >/dev/null; then
     log_section "Updating Rust toolchain..."
     run_step "Rust toolchain" rustup update
+fi
+
+# Apps installed from GitHub releases; each script skips the download when already current.
+if [[ -x "$HOME/.local/bin/telega-update.sh" ]] && command -v jq >/dev/null; then
+    log_section "Updating Telegram Desktop..."
+    run_step "Telegram Desktop" "$HOME/.local/bin/telega-update.sh"
+fi
+
+if [[ -x "$HOME/.local/bin/qunleashed.sh" ]]; then
+    log_section "Updating qUnleashed..."
+    run_step "qUnleashed" "$HOME/.local/bin/qunleashed.sh" --update
 fi
 
 # Firmware is only reported: flashing usually needs a reboot, so run `fwupdmgr update` by hand.
