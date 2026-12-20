@@ -136,14 +136,23 @@ if command -v rustup >/dev/null; then
 fi
 
 # Apps installed from GitHub releases; each script skips the download when already current.
-if [[ -x "$HOME/.local/bin/telega-update.sh" ]] && command -v jq >/dev/null; then
+# Only update Telegram where it is installed: install.sh does not install it. The state file
+# keeps a Telegram lost by a failed copy on the list, so the next run reinstalls it.
+if [[ -x "$HOME/.local/bin/telega-update.sh" ]] \
+    && [[ -x /usr/local/bin/Telegram || -f "${XDG_STATE_HOME:-$HOME/.local/state}/telega-update.version" ]]; then
     log_section "Updating Telegram Desktop..."
     run_step "Telegram Desktop" "$HOME/.local/bin/telega-update.sh"
 fi
 
 if [[ -x "$HOME/.local/bin/qunleashed.sh" ]]; then
     log_section "Updating qUnleashed..."
-    run_step "qUnleashed" "$HOME/.local/bin/qunleashed.sh" --update
+    qunleashed_rc=0
+    "$HOME/.local/bin/qunleashed.sh" --update || qunleashed_rc=$?
+    case $qunleashed_rc in
+        0)  log_success "qUnleashed updated" ;;
+        75) log_warning "qUnleashed update waits: close the app and rerun: qunleashed.sh --update" ;;
+        *)  log_warning "qUnleashed update failed, rerun by hand: $HOME/.local/bin/qunleashed.sh --update" ;;
+    esac
 fi
 
 # Firmware is only reported: flashing usually needs a reboot, so run `fwupdmgr update` by hand.

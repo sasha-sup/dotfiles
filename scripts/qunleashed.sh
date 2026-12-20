@@ -5,7 +5,8 @@ set -euo pipefail
 # stable GitHub release.
 #
 #   qunleashed.sh            update if a new stable release exists, then launch
-#   qunleashed.sh --update   update only; fails loudly (for install.sh / terminal)
+#   qunleashed.sh --update   update only; fails loudly (for install.sh / terminal).
+#                            Exits 75 when an update waits for the running app to close.
 #
 # Uses the Arch package (.pkg.tar.zst): a plain zstd tarball, so the app unpacks
 # into $APP_DIR without sudo and without running anything from the download.
@@ -64,6 +65,8 @@ for a in r.get("assets", []):
     if [ -x "$APP_DIR/qunleashed" ] && pgrep -x qunleashed >/dev/null; then
         log "qUnleashed $tag is available; close the running app and relaunch to update."
         notify "Update $tag available" "Close qUnleashed and start it again to install."
+        # 75 = EX_TEMPFAIL, so `update` does not report this as installed; launch mode goes on.
+        if [ "$MODE" = update ]; then return 75; fi
         return 0
     fi
 
@@ -82,8 +85,7 @@ for a in r.get("assets", []):
     fi
 
     mkdir -p "$tmp/app" || return 1
-    # --no-same-owner: the package files are root-owned; keep them ours.
-    tar --zstd -xf "$tmp/$name" -C "$tmp/app" --no-same-owner --strip-components=2 "$PKG_PREFIX" \
+    tar --zstd -xf "$tmp/$name" -C "$tmp/app" --strip-components=2 "$PKG_PREFIX" \
         || { err "extract of $PKG_PREFIX from $name failed (needs zstd: sudo apt install zstd); nothing installed."; return 1; }
     [ -f "$tmp/app/qunleashed" ] || { err "payload has no qunleashed binary; nothing installed."; return 1; }
     chmod +x "$tmp/app/qunleashed" || return 1

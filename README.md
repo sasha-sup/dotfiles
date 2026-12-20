@@ -47,9 +47,9 @@ Distributed into `~/.local/bin/` by `install.sh`. Referenced from i3 and zshrc b
 | `mount-external-hdd.sh` | Toggle LUKS-encrypted external drive (UUID from env) |
 | `start-vms.sh` | Toggle libvirt VMs on one tabbed i3 workspace (names/workspace from env) |
 | `apt-update.sh` | System update (`update` alias): apt, oh-my-zsh, npm globals, Claude Code, uv, rustup, Telegram, qUnleashed; reports firmware and pending reboot |
-| `telega-update.sh` | Update Telegram Desktop from GitHub releases; skips when current (`--force` reinstalls), restarts Telegram only if it was running |
+| `telega-update.sh` | Update Telegram Desktop from GitHub releases; skips when current (`--force` reinstalls), restarts Telegram only if it was running. `update` runs it while Telegram or `~/.local/state/telega-update.version` exists; delete both to drop it |
 | `ledger-install.sh` | Install/update Ledger Live Desktop AppImage into `~/.local/bin/` (sha512-verified against the official feed) |
-| `qunleashed.sh` | Launch qUnleashed (Flipper Zero companion, in rofi as qUnleashed); first updates `~/.local/opt/qunleashed/` to the latest stable GitHub release (sha256-verified). `--update` updates only |
+| `qunleashed.sh` | Launch qUnleashed (Flipper Zero companion, in rofi as qUnleashed); first updates `~/.local/opt/qunleashed/` to the latest stable GitHub release (sha256-verified). `--update` updates only (exit 75 while the app is open) |
 | `py-venv.sh` | Create a Python venv in a given project dir |
 | `kube-context.sh` / `kube-exec.sh` | Pick kube context / exec into a pod by prefix |
 | `ssh-me.sh` | Pick from personal SSH-connection scripts (dir from env) |
