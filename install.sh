@@ -119,10 +119,11 @@ fi
 # UI. Select "Dotfiles Dark" there once.
 link "$DOTFILES_DIR/zed/themes/dotfiles-dark.json" "$HOME/.config/zed/themes/dotfiles-dark.json"
 link "$DOTFILES_DIR/dunst/dunstrc" "$HOME/.config/dunst/dunstrc"
-# flameshot rewrites its own ini, so the colours are set through its CLI
+# flameshot rewrites its own ini, so the colours and filename are set through its CLI
 # instead of linking the file
 if command -v flameshot >/dev/null 2>&1; then
     flameshot config --maincolor '#d92826' --contrastcolor '#0a0a0a' || true
+    flameshot config --filename 'screenshot-%Y-%m-%d-%H-%M-%S' || true
 fi
 tb_profile=$(awk -F= '/^Default=/{print $2; exit}' "$HOME/.thunderbird/installs.ini" 2>/dev/null || true)
 if [ -n "$tb_profile" ]; then
