@@ -20,6 +20,16 @@ set -euo pipefail
 # this wallpaper is already empty black, and the line art starts right of x=1140.
 image="$HOME/Pictures/wallpapers/thinkpad-t14-gen4.png"
 
+# The bar panel holds the pointer and the keyboard while it is open, and i3lock
+# gives up when it cannot grab them, which would leave the machine unlocked.
+if pkill -u "$UID" -x panel.py; then
+    for _ in $(seq 20); do
+        pgrep -u "$UID" -x panel.py >/dev/null || break
+        sleep 0.05
+    done
+    pkill -KILL -u "$UID" -x panel.py || true
+fi
+
 # i3lock-color is built from source (scripts/i3lock-color-install.sh), not
 # packaged, so a dist-upgrade that moves a library ABI can leave it unable to
 # start. Falling back to the packaged i3lock keeps the screen locked — plain,
