@@ -3,6 +3,14 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v6.0.1 — 2026-12-23
+
+_Flat tab strip with centered titles_
+
+- fix(screenshots): wait for the windows and show the bar panel
+- chore(screenshots): retake for the v6.0.0 look
+- fix(i3,picom): stop rounding the tab strip and center its titles
+
 ## v6.0.0 — 2026-12-23
 
 _Floating pills, a slide-out panel behind the Debian logo, borderless rounded windows, matching notifications_
