@@ -90,12 +90,11 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # === Appearance ===
-# Убрать заголовки окон, тонкая рамка
-default_border pixel 2
-default_floating_border pixel 2
-# kitty, Electron просят «без декораций» через _MOTIF_WM_HINTS, и i3
-# ставит им border none — тогда не видно, какое окно в фокусе.
-for_window [all] border pixel 2
+# Без заголовков и рамок. Окно в фокусе видно по яркости: остальные чуть
+# затемняет picom (inactive-dim в picom.conf).
+default_border none
+default_floating_border none
+for_window [all] border none
 
 # Отступы между окнами.
 # В i3 зазор у края экрана = outer + inner, поэтому outer 0 даёт ровно 8 px
