@@ -1,5 +1,5 @@
-# Notifications in the bar's palette (ThinkPad greys and red, see
-# polybar/config.ini). Only what differs from /etc/xdg/dunst/dunstrc is set;
+# Notifications as cards that look like the bar panel (polybar/panel.py): same
+# colours, frame, corners, width and place on the screen. Only what differs from /etc/xdg/dunst/dunstrc is set;
 # dunst merges this over the system file.
 
 [global]
@@ -7,40 +7,50 @@
     # any port is 1. With no external screen dunst falls back to 0 on its own.
     monitor = 1
     origin = top-right
-    # bar is 8 + 29 px tall; same 8 px gap below it as between windows
-    offset = (8, 45)
-    width = 360
+    # bar is 8 + 34 px tall, then the same 8 px gap as between windows
+    offset = (12, 50)
+    width = 400
     height = (0, 300)
-    padding = 10
-    horizontal_padding = 12
-    frame_width = 2
-    gap_size = 6
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+    frame_width = 1
+    gap_size = 8
     separator_color = frame
-    corner_radius = 0
+    corner_radius = 20
+    icon_corner_radius = 8
     font = BlexMono Nerd Font 11
-    format = "<b>%s</b>\n%b"
+    # title in the normal colour, text below it smaller and dim, like the tiles
+    format = "%s\n<span size='small' foreground='#9a9a9a'>%b</span>"
     icon_position = left
     max_icon_size = 48
     progress_bar_frame_width = 0
-    progress_bar_corner_radius = 0
-    highlight = "#d92826"
+    progress_bar_corner_radius = 5
+    progress_bar_max_width = 368
+    highlight = "#a0d488"
+
+# without this rule the empty span leaves a blank line under the title
+[title_only]
+    body = ""
+    format = "%s"
 
 [urgency_low]
-    background = "#0a0a0a"
+    background = "#0f0f0f"
     foreground = "#9a9a9a"
-    frame_color = "#3a3a3a"
+    frame_color = "#2a2a2a"
     timeout = 5
 
 [urgency_normal]
-    background = "#0a0a0a"
+    background = "#0f0f0f"
     foreground = "#e6e6e6"
-    frame_color = "#b8b8b8"
+    frame_color = "#2a2a2a"
     timeout = 8
 
 # battery alerts use dunstify without -u, so they land in normal; critical is
 # for whatever sets urgency itself (e.g. a failed backup)
 [urgency_critical]
-    background = "#7a1a19"
-    foreground = "#ffffff"
+    background = "#0f0f0f"
+    foreground = "#ff5c59"
+    highlight = "#ff5c59"
     frame_color = "#ff5c59"
     timeout = 0
