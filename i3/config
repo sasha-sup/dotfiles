@@ -95,6 +95,8 @@ tiling_drag modifier titlebar
 default_border none
 default_floating_border none
 for_window [all] border none
+# Заголовки остаются только у вкладок ($mod+w), там они по центру.
+title_align center
 
 # Отступы между окнами.
 # В i3 зазор у края экрана = outer + inner, поэтому outer 0 даёт ровно 8 px
