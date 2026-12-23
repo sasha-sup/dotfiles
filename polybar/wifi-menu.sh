@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Rofi-based WiFi picker for polybar network module.
-# Left-click on the network module shows this menu.
+# Rofi-based WiFi picker for the bar panel (panel.py).
+# Left-click on the Wi-Fi tile shows this menu.
 
 set -u
 
 notify() {
-    command -v notify-send >/dev/null 2>&1 && notify-send -a "WiFi" "$1" "$2" || true
+    command -v dunstify >/dev/null 2>&1 && dunstify -a "WiFi" "$1" "$2" || true
 }
 
 # Trigger a rescan so the list is fresh, then give NM a moment to update.
