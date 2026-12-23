@@ -13,8 +13,9 @@ flock 9
 # Terminate already running bar instances
 killall -q polybar
 
-# Wait until the processes have been shut down
-while pgrep -u $UID -x polybar >/dev/null; do sleep 1; done
+# Wait until the processes have been shut down. Ask again every second: a bar
+# that is reloading a changed config right now can miss the first signal.
+while pgrep -u $UID -x polybar >/dev/null; do sleep 1; killall -q polybar; done
 
 # Launch polybar on every enabled monitor. "connected" is not enough: an output
 # can stay connected while switched off, and a bar on a switched-off output is
@@ -25,15 +26,15 @@ if type "xrandr"; then
     primary=$(xrandr -q | awk '$2 == "connected" && $3 == "primary" { print $1; exit }')
     for m in $(xrandr --listactivemonitors | awk 'NR > 1 { print $NF }'); do
         if [ "$m" = "$primary" ]; then
-            tray=right
+            tray="tray "
         else
-            tray=none
+            tray=""
         fi
-        MONITOR=$m TRAY_POSITION=$tray polybar --reload main 2>&1 9>&- | tee -a /tmp/polybar.log 9>&- &
+        MONITOR=$m RIGHT_MODULES="pill-l ${tray}time nub pill-r" polybar --reload main 2>&1 9>&- | tee -a /tmp/polybar.log 9>&- &
         bars=$((bars + 1))
     done
 else
-    TRAY_POSITION=right polybar --reload main 2>&1 9>&- | tee -a /tmp/polybar.log 9>&- &
+    RIGHT_MODULES="pill-l tray time nub pill-r" polybar --reload main 2>&1 9>&- | tee -a /tmp/polybar.log 9>&- &
     bars=1
 fi
 

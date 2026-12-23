@@ -47,6 +47,8 @@ link "$DOTFILES_DIR/i3/config"            "$HOME/.config/i3/config"
 link "$DOTFILES_DIR/polybar/config.ini"   "$HOME/.config/polybar/config.ini"
 link "$DOTFILES_DIR/polybar/launch.sh"    "$HOME/.config/polybar/launch.sh"
 link "$DOTFILES_DIR/polybar/wifi-menu.sh" "$HOME/.config/polybar/wifi-menu.sh"
+link "$DOTFILES_DIR/polybar/nub.sh"       "$HOME/.config/polybar/nub.sh"
+link "$DOTFILES_DIR/polybar/panel.py"     "$HOME/.config/polybar/panel.py"
 link "$DOTFILES_DIR/picom/picom.conf"     "$HOME/.config/picom/picom.conf"
 link "$DOTFILES_DIR/kitty/kitty.conf"     "$HOME/.config/kitty/kitty.conf"
 link "$DOTFILES_DIR/rofi/config.rasi"     "$HOME/.config/rofi/config.rasi"
@@ -58,6 +60,14 @@ link "$DOTFILES_DIR/fontconfig/conf.d/50-default-families.conf" \
 # hook that re-asserts the single-external-output rule is shared.
 link "$DOTFILES_DIR/autorandr/postswitch.d/10-single-external-output" \
      "$HOME/.config/autorandr/postswitch.d/10-single-external-output"
+# The bar panel (polybar/panel.py) holds every indicator, so without these the
+# bar shows none.
+panel_deps="python3-gi python3-gi-cairo gir1.2-gtk-3.0 wireplumber"
+if ! dpkg -s $panel_deps >/dev/null 2>&1; then
+    echo "Installing panel dependencies..."
+    sudo apt install -y $panel_deps || \
+        echo "WARNING: panel dependencies failed. Run manually: sudo apt install $panel_deps"
+fi
 # hdmi-output.sh switches the touchpad off while the external monitor is in.
 if ! dpkg -s xinput >/dev/null 2>&1; then
     echo "Installing xinput..."

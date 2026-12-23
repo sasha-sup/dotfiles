@@ -9,29 +9,37 @@ i3wm rice on Debian Trixie (ThinkPad T14)
 
 - **WM:** i3
 - **Bar:** Polybar
-- **Compositor:** Picom (shadows, square corners, no blur)
+- **Compositor:** Picom (shadows, rounded corners, dims unfocused windows, no blur)
 - **Terminal:** Kitty
 - **Launcher:** Rofi
 - **Shell:** Zsh + Oh My Zsh + Powerlevel10k + fzf
-- **Fonts:** Inter for apps, IBM Plex Mono (`BlexMono Nerd Font`) for the terminal, bar, i3, Rofi,
+- **Fonts:** Inter for apps, IBM Plex Mono (`BlexMono Nerd Font`) for the terminal, bar and its panel, i3, Rofi,
   notifications and the lock screen
 - **Emoji:** Noto Color Emoji via fontconfig fallback
 - **Wallpaper:** Exploded line drawing of the ThinkPad T14 Gen 4 on black (`wallpapers/thinkpad-t14-gen4.png`)
 - **Palette:** black and neutral greys, with the TrackPoint red (`#d92826`) used only for what is focused,
   selected or urgent. Terminal ANSI colours are muted so code stays readable.
 
-## Polybar Modules
+## Bar and Panel
 
-| Module | Description |
-|--------|-------------|
-| Network | Wi-Fi SSID via nmcli; left-click opens rofi network picker (`wifi-menu.sh`), right-click opens nm-connection-editor |
-| Bluetooth | Status via bluetoothctl, click opens blueman-manager |
-| CPU | Usage % |
-| Temperature | Thermal zone with warning threshold |
-| Fan | RPM from ThinkPad hwmon |
-| Memory | RAM usage % |
-| Battery | Charge %, state icon, time remaining |
-| Volume | PulseAudio, click opens pavucontrol |
+Polybar draws three floating pills: the date, workspace dots, and the time with the Debian logo.
+The focused workspace is red, the one shown on the other monitor is white, the rest are grey and
+urgent ones are amber. Empty workspaces have no dot. Click a dot to switch.
+
+Every indicator is in a panel (`polybar/panel.py`, GTK 3) that slides out when you click the logo.
+The systray appears next to the time on the primary monitor while it is open. A second click, Escape
+or a click elsewhere closes it, and so does any i3 shortcut: press it once more after that. Values
+are read when the panel opens and then every 60 seconds. The logo blinks when the CPU reaches 75 °C
+or the battery drops under 20 % while discharging.
+
+| Panel item | Description |
+|------------|-------------|
+| Wi-Fi | SSID; left-click opens the rofi network picker (`wifi-menu.sh`), right-click opens nm-connection-editor |
+| Bluetooth | Connected devices, click opens blueman-manager |
+| Volume | Slider for the default PipeWire sink, click the icon to mute |
+| Brightness | Backlight slider |
+| CPU, RAM, TEMP, RPM | Rings; TEMP turns red at 75 °C |
+| Battery | Charge %, time remaining |
 
 ## Scripts
 
@@ -39,9 +47,7 @@ Distributed into `~/.local/bin/` by `install.sh`. Referenced from i3 and zshrc b
 
 | Script | Description |
 |--------|-------------|
-| `bat-lifetime.sh` | Battery status with dynamic Nerd Font icons |
 | `bat-low-alert.sh` | Low battery notification: laptop, Bluetooth keyboard and mouse |
-| `fan-speed.sh` | ThinkPad fan RPM monitor |
 | `hdmi-output.sh` | HDMI display auto-config + workspace migration |
 | `connect-to-wifi.sh` | Interactive CLI wifi connect (alternative to polybar picker) |
 | `mount-external-hdd.sh` | Toggle LUKS-encrypted external drive (UUID from env) |
@@ -62,14 +68,15 @@ Distributed into `~/.local/bin/` by `install.sh`. Referenced from i3 and zshrc b
 | `pipewire-startup-recover.sh` | Restarts PipeWire after login only if startup left audio on `Dummy Output` |
 | `dotfiles-version.sh` | Switch the rice between tagged versions and reload the desktop (see [Versions](#versions)) |
 
-Plus `polybar/wifi-menu.sh` — rofi-based wifi picker launched from the polybar Network module.
+Plus `polybar/wifi-menu.sh` — rofi-based wifi picker launched from the Wi-Fi tile in the panel.
 
 ## Dependencies
 
 ```bash
 sudo apt install git curl zsh i3 polybar picom kitty rofi feh flameshot dunst \
     xss-lock i3lock autorandr blueman network-manager brightnessctl jq upower \
-    pulseaudio-utils fonts-noto-color-emoji fonts-inter fzf
+    pulseaudio-utils fonts-noto-color-emoji fonts-inter fzf \
+    python3-gi python3-gi-cairo gir1.2-gtk-3.0 wireplumber nm-connection-editor
 ```
 
 JetBrainsMono and BlexMono Nerd Font are not packages: `install.sh` fetches them from the nerd-fonts release.
@@ -252,7 +259,9 @@ dotfiles/
 ├── polybar/
 │   ├── config.ini
 │   ├── launch.sh
-│   └── wifi-menu.sh        # rofi wifi picker (polybar click-left)
+│   ├── nub.sh              # Debian logo, blinks on alerts
+│   ├── panel.py            # slide-out panel
+│   └── wifi-menu.sh        # rofi wifi picker (panel Wi-Fi tile)
 ├── picom/picom.conf
 ├── kitty/kitty.conf
 ├── zsh/

@@ -54,8 +54,6 @@ exec_always feh --bg-fill $HOME/Pictures/wallpapers/thinkpad-t14-gen4.png
 # rewrite that key to ISO_Next_Group with a LockGroup action, which strips
 # SetMods(Mod4) from it — and the Fn+F7 suspend binding below rides on Mod4.
 exec_always --no-startup-id "setxkbmap -layout us,ru -option -option grp:win_space_toggle"
-exec_always /bin/bash $HOME/.local/bin/fan-speed.sh
-exec_always /bin/bash $HOME/.local/bin/bat-lifetime.sh
 exec_always /bin/bash $HOME/.local/bin/bat-low-alert.sh
 exec_always /bin/bash $HOME/.local/bin/hdmi-output.sh
 exec_always --no-startup-id xset s off
@@ -102,10 +100,10 @@ for_window [all] border pixel 2
 # Отступы между окнами.
 # В i3 зазор у края экрана = outer + inner, поэтому outer 0 даёт ровно 8 px
 # слева, справа и снизу — столько же, сколько между самими окнами.
-# gaps top = offset-y полибара (0) + его высота (29) + 8 = 37, минус inner 8.
+# gaps top = offset-y полибара (8) + его высота (34) + 8 = 50, минус inner 8.
 gaps inner 8
 gaps outer 0
-gaps top 29
+gaps top 42
 # smart_borders on
 # smart_gaps on
 
