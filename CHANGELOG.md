@@ -3,6 +3,17 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v6.0.0 — 2026-12-23
+
+_Floating pills, a slide-out panel behind the Debian logo, borderless rounded windows, matching notifications_
+
+- fix(flameshot): use minutes instead of month in screenshot names
+- feat(polybar): floating pills and a slide-out panel for the indicators
+- fix(lock): close the bar panel before locking
+- fix(wifi): send notifications with dunstify
+- style(i3,picom): replace window borders with rounded corners and a dim
+- style(dunst): match notifications to the bar panel
+
 ## v5.1.5 — 2026-12-20
 
 _hardened Telegram and qUnleashed update steps_
