@@ -3,6 +3,14 @@
 Versions are git tags. `dotfiles-version.sh switch <tag>` checks one out and reloads
 the desktop; `dotfiles-version.sh back` returns to `master`.
 
+## v6.1.0 — 2026-12-24
+
+_Faster terminal start and bar panel, lighter logo script_
+
+- perf(zsh): load nvm on first use
+- perf(polybar): query the panel tools in parallel
+- perf(polybar): stop starting sleep from the logo script
+
 ## v6.0.1 — 2026-12-23
 
 _Flat tab strip with centered titles_
