@@ -141,10 +141,30 @@ alias work="bash $SCRIPTS_BASE/start-vms.sh"
 export EDITOR="$(which vim)"
 export PATH="$PATH:/usr/local/go/bin"
 
-# NVM
+# NVM. Sourcing nvm.sh costs ~130 ms for its 4,700 lines and ~300 ms more for the
+# `nvm use default` it runs, in every terminal. So the default Node goes on PATH
+# by hand and nvm itself loads the first time it is called.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+# A nested shell keeps the Node its parent picked with `nvm use`, and gets no second entry
+if [[ :$PATH: != *:$NVM_DIR/versions/node/* ]]; then
+    () {
+        local v=default dirs
+        # follow the alias chain, e.g. default -> lts/* -> lts/krypton -> v24.22.1
+        repeat 4; do [[ -f $NVM_DIR/alias/$v ]] && v=$(<$NVM_DIR/alias/$v) || break; done
+        [[ $v == (node|stable) ]] && v='*'
+        # the exact version, or the newest install that a partial one ("24") names
+        dirs=($NVM_DIR/versions/node/v${~v#v}(|.*)/bin(Nn/))
+        (( $#dirs )) && path=($dirs[-1] $path)
+    }
+fi
+if [[ -s $NVM_DIR/nvm.sh ]]; then
+    nvm() {
+        unfunction nvm
+        \. "$NVM_DIR/nvm.sh" --no-use
+        [[ -s $NVM_DIR/bash_completion ]] && \. "$NVM_DIR/bash_completion"
+        nvm "$@"
+    }
+fi
 
 # Local bin env
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
