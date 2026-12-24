@@ -61,6 +61,23 @@ def run(*cmd):
         return ""
 
 
+def run_all(*cmds):
+    """Stdout of every command, in the order given. They run at the same time."""
+    out = [""] * len(cmds)
+
+    def work(i):
+        out[i] = run(*cmds[i])
+
+    # Daemon threads, not ThreadPoolExecutor: Python joins a pool at exit, so a hung
+    # bluetoothctl would hold a closing panel for 2 s and lock.sh waits only 1 s
+    threads = [threading.Thread(target=work, args=(i,), daemon=True) for i in range(len(cmds))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    return out
+
+
 def read(path):
     try:
         return Path(path).read_text().strip()
@@ -99,18 +116,24 @@ def collect(prev_cpu):
     total, idle = cpu_times()
     span = total - prev_cpu[0]
     mem = dict(re.findall(r"(\w+):\s+(\d+)", read("/proc/meminfo")))
-    bright = run("brightnessctl", "-m").split(",")
+    bright, bt_show, wifi, bt_dev, volume = run_all(
+        ("brightnessctl", "-m"),
+        ("bluetoothctl", "show"),
+        ("nmcli", "-t", "-f", "active,ssid", "dev", "wifi", "list", "--rescan", "no"),
+        # Asked for even with Bluetooth off: waiting for `show` first would put the
+        # two slowest commands back in a row
+        ("bluetoothctl", "devices", "Connected"),
+        ("wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"))
+    bright = bright.split(",")
     fan = "".join(read(p) for p in Path("/sys/devices/platform/thinkpad_hwmon").glob("hwmon/*/fan1_input"))
-    bt = "Powered: yes" in run("bluetoothctl", "show")
+    bt = "Powered: yes" in bt_show
     bat = Path("/sys/class/power_supply/BAT0")
     data = {
-        "wifi": parse_ssid(run("nmcli", "-t", "-f", "active,ssid", "dev", "wifi",
-                               "list", "--rescan", "no")),
+        "wifi": parse_ssid(wifi),
         "bt": bt,
-        "bt_dev": [line.split(" ", 2)[2] for line in
-                   run("bluetoothctl", "devices", "Connected").splitlines()
+        "bt_dev": [line.split(" ", 2)[2] for line in bt_dev.splitlines()
                    if line.startswith("Device ") and line.count(" ") >= 2] if bt else [],
-        "volume": parse_volume(run("wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@")),
+        "volume": parse_volume(volume),
         "bright": int(bright[3].rstrip("%")) if len(bright) > 3 else None,
         "cpu": round(100 * (1 - (idle - prev_cpu[1]) / span)) if span else 0,
         "ram": round(100 * (1 - int(mem["MemAvailable"]) / int(mem["MemTotal"]))),
@@ -461,6 +484,7 @@ def self_check():
     assert parse_volume("") is None
     assert time_left("42000000", "10000000") == "4:12"
     assert time_left("42000000", "0") == time_left("", "") == ""
+    assert run_all(("echo", "a"), ("no-such-command",), ("echo", "b")) == ["a\n", "", "b\n"]
 
 
 if __name__ == "__main__":
