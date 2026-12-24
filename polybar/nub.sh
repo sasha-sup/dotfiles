@@ -13,14 +13,19 @@ alert() {
     [ "$status" = Discharging ] && [ "$capacity" -lt 20 ]
 }
 
+# A pipe nobody writes to: `read -t` on it waits without starting a process.
+# <> also holds the write end open, so read never sees EOF and the loop cannot spin.
+exec {idle}<> <(:)
+nap() { read -rt "$1" -u "$idle" || true; }
+
 while true; do
     if alert; then
         for _ in 1 2 3 4; do
-            echo "%{F#ff5c59}%{F-}"; sleep 0.6
-            echo "%{F#5a5a5a}%{F-}"; sleep 0.6
+            echo "%{F#ff5c59}%{F-}"; nap 0.6
+            echo "%{F#5a5a5a}%{F-}"; nap 0.6
         done
     else
         echo "%{F#d70a53}%{F-}"
-        sleep 5
+        nap 5
     fi
 done
